@@ -1,0 +1,176 @@
+# CS-03 — When a new hire starts paying off.
+# Inline panels render synthetic data from src/data/dashboard.json.
+# No partner, client, colleague, or market names appear in copy or data.
+title: When a new hire starts paying off
+displayTitle: When a hire pays off
+kind: case-study
+category: work
+labelLine: VOICE MEDIA GROUP · 2025–2026
+dek: Three systems, no shared identifier, and a question the company had never been able to answer.
+intro: ''
+order: 4
+published: true
+metaDescription: "Joining a CRM, a revenue system and an HRIS that shared no identifier, so activity could finally predict revenue and a new seller's ramp could be measured."
+
+# Rule 7: no percentages.
+#
+# 145,000 -> 145K, 2026-09-03 on Sebastian's instruction, here and on the home
+# rail. Seven characters against three-character neighbours made the rail read
+# as clogged, and per-cell left alignment (rule 7(a)) puts all the resulting
+# whitespace on the short cells rather than distributing it. 145K is four
+# characters and the row breathes. It stays in the last position anyway, since
+# it is still the widest of the four.
+#
+# The "10" label carries the cohort scope in visible copy, which is what
+# PUBLICATION-GATE.md check 6 requires. Beat 3 states it in full again.
+stats:
+  - value: '3'
+    label: systems joined that shared no identifier
+    ledgerRow: H1
+  - value: '193'
+    label: sellers measurable on one model for the first time
+    ledgerRow: H2
+  # ⚠ WAS '10', CHANGED TO '8' 2026-09-03. Profitability is now measured by the
+  # sustained-monthly-revenue benchmark rather than the workbook's separate
+  # "consistent profitability" column, on Sebastian's account that the streak
+  # measure is what actually operationalised profitability in the business. Its
+  # median is 8. Ledger row H6 still lists the two as separate benchmarks with
+  # medians of 10 and 8 respectively, so H6 needs reconciling before merge.
+  - value: '8'
+    label: months to profitability, median for sellers hired after 2020
+    ledgerRow: H6
+  - value: '145K'
+    label: activity records joined, across six years
+    ledgerRow: H2
+
+beats:
+  - heading: What the company couldn't see
+    panels: [gap]
+    body: |-
+      A seller costs money for months before they make any. Nobody at the company could say how many
+      months, or tell you at month three whether a given hire was going to get there. We hired fifteen to
+      twenty of them a year.
+
+      The pieces of the answer existed. The revenue system knew what every seller booked, the CRM knew what
+      they did to book it, and HR knew when they started. No two of those systems shared an identifier, so
+      every question that sat across them stayed unanswered.
+
+      That shaped what leadership talked about. Revenue was reported monthly because revenue was
+      reportable, and activity was not, so the executive review ran on lagging indicators alone: what had
+      already happened, discussed once it had finished happening.
+
+      Reproducing even the basics by hand took two to three hours a week of manual executive
+      reporting - pulling separate screenshots from Salesforce and our billing portal into a slide
+      deck with no deeper analysis possible. IT's development backlog was consumed by a multi-year ERP
+      programme, leaving no engineering bandwidth for an interim warehouse. So I built it myself, in
+      spreadsheets.
+    linkOuts: []
+    ledgerRows:
+      - H1
+      - H3
+      - H11
+  - heading: What I built
+    panels: [model, identity]
+    body: |-
+      None of the three systems carried a shared key, so the first thing I built was one: a synthetic
+      seller ID, and a mapping from every record in every source onto it.
+
+      That sounds procedural until you look at what the CRM held. One person could appear three times, and
+      a join on name would have counted them as three sellers and split their revenue across all three.
+      Identities had to resolve to human beings before anything above them could be trusted.
+
+      What sat on top was deliberately ordinary. Raw exports landed untouched in their own sheets, a joined
+      fact table sat above them at one row per seller per month, and pre-aggregated rollups fed the
+      reporting layer so it never had to touch the raw rows.
+
+      The first version joined the three sources inside the BI tool and would not hold under testing. The
+      join belonged a layer down, at the spreadsheet, and rebuilding it there cost weeks and fixed it.
+    linkOuts: []
+    ledgerRows:
+      - H1
+      - H2
+      - H3
+  - heading: What it made measurable
+    panels: [activity, ramp]
+    body: |-
+      The first thing it produced was a relationship nobody had been able to state. Revenue and pre-sales
+      activity had lived in separate systems, so no one had ever shown that a change in call volume
+      translated into a change in closed campaigns and booked revenue. Once the two sat on one timeline the
+      link was visible, and activity stopped being the thing managers nagged about and became the thing
+      that predicted the number.
+
+      Then the benchmarks. Restricted to sellers hired after the revenue panel opens in 2020, where the
+      full history is observable, a new seller reached $50,000 in cumulative net revenue in a median of
+      seven months, $100,000 in ten, and consistent profitability at around eight. Anyone hired before that
+      window shows the distance from their hire date to the start of the data rather than a ramp, so a
+      company-wide average including them would mean nothing.
+
+      I designed twelve metrics and wrote down why each one existed. Eleven got built; our CRM could not
+      produce the twelfth.
+
+      Some of these had been possible before, through manual work across systems that nobody had time to do
+      weekly. Others had never been possible at all, which is why nobody was asking for them.
+    linkOuts: []
+    ledgerRows:
+      - H4
+      - H6
+      - J3
+  - heading: What changed
+    panels: [classes]
+    body: |-
+      Three things, and none of them were mine to decide.
+
+      **Hiring.** I presented the ramp analysis split by experience class. The rookies matched or beat the
+      experienced hires on the early and middle benchmarks and fell slightly behind on the two longest, on
+      cells of one to nine sellers, which I said plainly when I presented it. Combined with executive
+      visibility on enterprise-seller revenue, it showed no evidence on either leading or lagging indicators
+      that prior sales experience accelerated ramp. Within 60 days, I partnered with our two VPs of Sales to
+      shift regional hiring criteria toward digital marketing experience.
+
+      **The executive review.** I restructured the weekly Wednesday C-suite briefing around the Seller
+      Revenue Dashboard, moving leadership from reviewing lagging revenue alone to reviewing calls,
+      meetings, and opportunities beside revenue.
+
+      **The systems the company bought.** Before my departure, IT met with me to rebuild a temporary
+      version of the model and capture how it worked so the incoming CRM and ERP could carry those
+      functions natively.
+
+      That last one still surprises me. The ERP programme that held up an interim warehouse ended up
+      incorporating the spreadsheet's design.
+    linkOuts: []
+    ledgerRows:
+      - H5
+      - H8
+      - H12
+      - H13
+      - J3
+      - J4
+  - heading: What I'd do differently
+    panels: []
+    body: |-
+      Three things, and they are all the same thing: I built for the data I could get instead of arguing
+      for the data that existed.
+
+      I had transaction-level records going back to 2013 and aggregated them at the product and
+      monthly level across split workbooks, because Google Sheets caps at ten million cells and the
+      full transaction detail didn't fit. Selling patterns, industry trends, and granular product detail
+      sat in the export, and a real warehouse would have repaid the week it took to stand up.
+
+      The refresh stayed manual for the life of it. Every month I re-pulled and reorganised the exports by
+      hand, an hour or two each time, which put a company-wide reporting layer on one person's calendar.
+      That is a single point of failure, and it existed because automated exports weren't approved during
+      the ERP transition.
+
+      So I'd make the warehouse, the volume headroom, and the automated pipeline part of the original
+      architecture from day one. I got a working answer out of the fallback. I left a much larger one in
+      the export.
+    linkOuts: []
+    ledgerRows:
+      - H9
+      - H15
+
+# DOES NOT RENDER — non-rendering ledger trace.
+ledgerNote: |-
+  METRICS TRACE: H1-H6, H8, H9, H11-H13, H15, J3, J4.
+  All visualizations in DataPanels.astro use deterministic synthetic data
+  preserving the model architecture and post-2020 cohort scope.

@@ -1,0 +1,23 @@
+---
+// Fixed-width container so "01" (825u in Anton) doesn't shift the heading
+// beside it relative to "02"-"08" (988u).
+interface Props {
+  n: number;
+}
+
+const { n } = Astro.props;
+const padded = String(n).padStart(2, '0');
+---
+
+<span class="section-number">{padded}</span>
+
+<style>
+  .section-number {
+    display: inline-block;
+    width: var(--secnum-w);
+    font-family: var(--font-display);
+    font-size: var(--d-section);
+    line-height: var(--lh-display);
+    color: var(--forest);
+  }
+</style>

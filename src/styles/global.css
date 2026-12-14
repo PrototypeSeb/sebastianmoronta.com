@@ -1,0 +1,143 @@
+/* ============================================================================
+   sebastianmoronta.com — global stylesheet
+   The only other file component styles should ever need a hardcoded value
+   outside of: this resets element defaults to tokens.css values and nothing
+   else. No colour, size or space below is a literal — every one is a var().
+   ========================================================================= */
+
+@import './tokens.css';
+@import './fonts.css';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+@media (max-width: 767px) {
+  html {
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 575px) {
+  html {
+    font-size: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-text);
+  font-size: var(--t-md);
+  line-height: var(--lh-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+img,
+picture,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: var(--bw-focus) solid var(--focus);
+  outline-offset: var(--focus-off);
+}
+
+/* ---- Shared editorial section layout ------------------------------------ */
+.page-section {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 var(--gutter) clamp(4.5rem, 8vw, 7.5rem);
+}
+
+.section-divider {
+  border-top: var(--bd-divider);
+  margin-bottom: clamp(4rem, 7vw, 6.5rem);
+}
+
+.page-section-heading {
+  margin: 0 0 clamp(2.75rem, 5vw, 4.5rem);
+  text-align: center;
+  font-family: var(--font-text);
+  font-weight: 400;
+  font-size: clamp(2.25rem, 4vw, 3.75rem);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+/* ---- Scroll reveal --------------------------------------------------------
+   Consumes --reveal-y, --dur-slow, --dur-fast and --ease, which have sat in
+   tokens.css since Phase 1 with nothing reading them.
+
+   THE HIDDEN STATE IS GATED ON html.reveal-ready, AND THE CLASS IS ADDED BY
+   JAVASCRIPT. That inversion is the whole safety argument: if the script never
+   runs — disabled JS, a CSP that blocks it, an error earlier on the page —
+   nothing is ever hidden and the site renders exactly as it does today. The
+   obvious alternative (hide in CSS, unhide in JS) fails the other way, and
+   fails silently, by leaving a hiring-manager site blank.
+
+   prefers-reduced-motion needs no branch here. tokens.css already zeroes
+   --dur-slow, --dur-fast and --reveal-y under it, so these same rules resolve
+   to an instant appearance with no travel. One code path, and the token file
+   stays the place where motion is decided (rule 5).
+
+   THE HERO IS DELIBERATELY NOT REVEALED. It is the largest contentful paint on
+   the home page, and fading it in trades a real performance metric for an
+   effect nobody scrolled to see.
+*/
+.reveal-ready [data-reveal] {
+  opacity: 0;
+  transform: translateY(var(--reveal-y));
+  transition:
+    opacity var(--dur-slow) var(--ease),
+    transform var(--dur-slow) var(--ease);
+  /* Stagger within a group. --reveal-i is set per item at the usage site. */
+  transition-delay: calc(var(--reveal-i, 0) * 85ms);
+}
+
+.reveal-ready [data-reveal].is-revealed {
+  opacity: 1;
+  transform: none;
+}
+
+/* PRINT. Without this, printing any case study produces blank pages below the
+   fold, because IntersectionObserver never fired for content the reader never
+   scrolled to and those elements are still at opacity 0. Found by testing, not
+   by reasoning: the reveal looked correct on screen and would have shipped.
+
+   A recruiter printing a case study, or saving one to PDF, is a real path on a
+   site whose whole distribution model is "somebody opens the link" — so this is
+   a correctness rule, not a nicety. !important is warranted: it has to beat the
+   .reveal-ready rule regardless of which state each element happens to be in
+   when the print stylesheet applies. */
+@media print {
+  .reveal-ready [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}

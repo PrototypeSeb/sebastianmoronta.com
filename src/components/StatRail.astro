@@ -1,0 +1,61 @@
+---
+// Per-cell left-aligned, never a stacked/right-aligned column of figures.
+// Anton has no tabular figures (tnum), so left-aligned cells avoid comparing
+// its narrow "1" glyph edge to edge.
+interface Stat {
+  value: string;
+  label: string;
+}
+
+interface Props {
+  stats: Stat[];
+}
+
+const { stats } = Astro.props;
+---
+
+<div class="stat-rail" style={`--stat-cols: ${Math.min(stats.length, 4)}`}>
+  {stats.map((stat, i) => (
+    <div class="stat-cell" data-reveal style={`--reveal-i: ${i}`}>
+      <p class="stat-value">{stat.value}</p>
+      <p class="stat-label">{stat.label}</p>
+    </div>
+  ))}
+</div>
+
+<style>
+  .stat-rail {
+    display: grid;
+    grid-template-columns: repeat(var(--stat-cols), 1fr);
+    border-top: var(--bd-structural);
+    padding-top: var(--s-5);
+  }
+
+  .stat-cell {
+    text-align: left;
+    padding-right: var(--s-4);
+  }
+
+  .stat-value {
+    font-family: var(--font-display);
+    font-size: var(--d-stat);
+    line-height: var(--lh-display);
+    letter-spacing: var(--ls-display);
+    color: var(--forest);
+    margin: 0;
+  }
+
+  .stat-label {
+    margin: var(--s-2) 0 0;
+    color: var(--muted);
+    font-size: var(--t-sm);
+    max-width: var(--stat-label-w);
+  }
+
+  @media (max-width: 720px) {
+    .stat-rail {
+      grid-template-columns: repeat(2, 1fr);
+      row-gap: var(--s-6);
+    }
+  }
+</style>

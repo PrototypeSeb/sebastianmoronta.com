@@ -1,0 +1,105 @@
+# CS-05. Character, not credential (PRD §5). Short, low on the grid,
+# category: personal.
+#
+# THE FRAME COMES FROM THE ARCHIVE, NOT FROM THE STORY. Artifact-Inventory.md
+# and Credentials-and-Underclaimed.md independently reach the same read: the
+# course plans and aerial layouts are the fun half and prove nothing, and the
+# budget-hearing application, the final budget packet and the club constitution
+# are the evidence, "because they're the unglamorous evidence that you
+# finished". This piece is built on that read rather than on the course. If it
+# were about the course it would be a hobby page.
+#
+# TIER B, AND DELIBERATELY PLACED AS SUCH. The inventory's own words: "it's a
+# closing anecdote, not an opening credential." order: 6 puts it last.
+#
+# displayTitle is 23 characters, longest word 6. Rule 4 satisfied. PRD §5 calls
+# the piece "Nine holes on unused land", which is 25 and one over the cap, so
+# the full title keeps that phrasing and the display title compresses it.
+#
+# THREE BEATS, NO REFLECTION BEAT. PRD §5's restated rule: the fourth beat is
+# the default and drops when the reflection has no evidence behind it. There is
+# no documented reflection on this project anywhere in the corpus, and
+# inventing one for a piece whose entire subject is finishing what you started
+# would be the wrong place to start making things up. It ends on the outcome,
+# which is also the strongest thing it has: the course is still there.
+title: Nine holes on unused land
+displayTitle: Nine holes, unused land
+kind: case-study
+category: personal
+labelLine: UMASS DARTMOUTH · 2016–2018
+dek: 'Nobody had a plan for the land. Getting nine baskets onto it took five student organizations, a budget hearing and a constitution.'
+intro: ''
+order: 6
+published: true
+metaDescription: A nine-hole disc golf course built on unused campus land, and why the budget application and the club constitution were the parts that mattered.
+# Both cells trace to the same resume row. Neither is a percentage and both are
+# single digits, which Anton sets at identical width - rule 7 is satisfied by
+# construction here rather than by mitigation.
+#
+# "9" IS A PROMISE THE HOME PAGE ALREADY MADE. The hero flank carries
+# "9 - hole disc golf course I built, still in play" since 2026-09-03, and this
+# is the piece it points at. Repeating the figure here is the point.
+stats:
+  - value: '9'
+    label: holes, on ground the campus had no other plan for
+    ledgerRow: Resume-Master.csv#Undergraduate disc golf course project
+  - value: '5'
+    label: campus organizations that all had to agree first
+    ledgerRow: Resume-Master.csv#Undergraduate disc golf course project
+beats:
+  - heading: Land nobody had a use for
+    body: |-
+      I spent most of undergrad at the student newspaper, which turns out to be a good way to learn
+      what a campus actually has in it. One of the things it had was a stretch of ground that appeared
+      in no plan and served no department, and it had been that way for as long as anyone I asked
+      could remember.
+
+      Disc golf needs very little: baskets, tee positions, and land nobody minds you walking across.
+    linkOuts: []
+    ledgerRows:
+      - Resume-Master.csv#Undergraduate disc golf course project
+  - heading: The half that decides it
+    body: |-
+      Drawing a course is the enjoyable part, and it doesn't settle anything. Nine holes on university ground
+      meant five campus organizations had to agree, money had to come out of a student budget
+      committee, and somebody had to write the document that asked for it.
+
+      I wrote the budget-hearing application, then the final budget packet, then the constitution for
+      the club that would take the course over once it existed. None of them are interesting to read,
+      and they're also the reason it got built. A committee doesn't fund a sketch, and a course with no
+      governing body stops being maintained the year its founders graduate.
+
+      The paperwork was the course.
+    linkOuts: []
+    ledgerRows:
+      - Resume-Master.csv#Undergraduate disc golf course project
+  - heading: Still in play
+    body: |-
+      It was built by 2018 - nine holes on ground the university had no other plan for, funded out of
+      a student budget and handed to a club with its own founding document.
+
+      The players' group I founded still runs it, has more than quadrupled in size, and hosts
+      community events and fundraisers.
+    linkOuts: []
+    ledgerRows:
+      - Resume-Master.csv#Undergraduate disc golf course project
+ledgerNote: |-
+  SOURCES. Resume-Master.csv row "Undergraduate disc golf course project" and
+  rows/Undergraduate-disc-golf-course-project.md for the facts (five organizations, budget-hearing
+  application, constitution, players' group, course still in use). Artifact-Inventory.md line 142
+  for the narrative sequence and for which artifacts actually carry weight. The physical archive
+  (course plans, aerial layouts, budget packet, before/after photos) stays outside this public
+  repository.
+
+  NOTHING INVENTED, AND ONE THING DELIBERATELY LEFT VAGUE. An early draft placed the land near the
+  residence halls, which is not in any source and would have been scenery I made up. The location is
+  now described only by what the documents support: no plan, no department. The piece is about
+  finishing what you start, so inventing detail in it would be a bad place to start.
+
+  NO BEAT FOUR. There is no documented reflection on this project in the corpus. PRD §5's restated
+  rule drops the beat when the reflection has no evidence behind it, and manufacturing a lesson here
+  would be exactly the over-claiming Metrics-Ledger.md REV4 warns about.
+
+  GATE CHECK 9. UMass Dartmouth is named. That is his own university, already published in the hero
+  aside's education block and in resume.pdf, and it is his to publish - the same standing as naming
+  Voice Media Group. No city, no state, no campus location beyond the institution's own name.

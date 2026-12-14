@@ -1,0 +1,204 @@
+---
+interface Advantage {
+  title: string;
+  tag: string;
+  icon:
+    | 'salesforce'
+    | 'looker'
+    | 'ai'
+    | 'marketing'
+    | 'communication'
+    | 'speaking'
+    | 'leadership'
+    | 'enablement';
+}
+
+interface Props {
+  items: Advantage[];
+}
+
+const { items } = Astro.props;
+---
+
+<section class="page-section advantages-section">
+  <div class="section-divider" aria-hidden="true"></div>
+  <h2 class="page-section-heading" data-reveal>My Advantages</h2>
+
+  <div class="advantages-grid">
+    {items.map((item, i) => (
+      <div class="advantage-item" data-reveal style={`--reveal-i: ${i % 4}`}>
+        <div class="advantage-pill">
+          <div class="advantage-icon" aria-hidden="true">
+            {item.icon === 'salesforce' && (
+              <svg viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M15.5 34h18a8.5 8.5 0 0 0 1.4-16.88A10.5 10.5 0 0 0 14.8 14.5 7.5 7.5 0 0 0 15.5 34Z" />
+                <circle cx="20" cy="24" r="2.2" />
+                <circle cx="29" cy="21" r="2.2" />
+                <path d="M21.9 23.1 27 21.8" />
+              </svg>
+            )}
+            {item.icon === 'looker' && (
+              <svg viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="8" y="10" width="32" height="28" rx="4" />
+                <path d="M16 30v-7" />
+                <path d="M24 30V18" />
+                <path d="M32 30v-10" />
+                <path d="m15 19 8-4 9 3" />
+              </svg>
+            )}
+            {item.icon === 'ai' && (
+              <svg viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M24 8c1.4 8.2 7.8 14.6 16 16-8.2 1.4-14.6 7.8-16 16-1.4-8.2-7.8-14.6-16-16 8.2-1.4 14.6-7.8 16-16Z" />
+                <circle cx="36" cy="12" r="2.2" />
+                <circle cx="12" cy="36" r="1.8" />
+              </svg>
+            )}
+            {item.icon === 'marketing' && (
+              <svg viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="24" cy="24" r="15" />
+                <path d="M14 29 21 22l5 4 8-9" />
+                <path d="M29 17h5v5" />
+              </svg>
+            )}
+            {item.icon === 'communication' && (
+              <svg viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 13h22a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H18l-6 5v-5H9a3 3 0 0 1-3-3V16a3 3 0 0 1 3-3Z" />
+                <path d="M34 21h5a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3h-2v4l-5-4h-9" />
+              </svg>
+            )}
+            {item.icon === 'speaking' && (
+              <svg viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="19" y="9" width="10" height="17" rx="5" />
+                <path d="M13 22a11 11 0 0 0 22 0" />
+                <path d="M24 33v7" />
+                <path d="M17 40h14" />
+                <path d="M38 15c1.8 2.2 1.8 5.8 0 8" />
+                <path d="M10 15c-1.8 2.2-1.8 5.8 0 8" />
+              </svg>
+            )}
+            {item.icon === 'leadership' && (
+              <svg viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="24" cy="13" r="4.5" />
+                <circle cx="12" cy="33" r="4" />
+                <circle cx="36" cy="33" r="4" />
+                <path d="M24 17.5V24" />
+                <path d="M24 24 14.5 29.8" />
+                <path d="M24 24 33.5 29.8" />
+              </svg>
+            )}
+            {item.icon === 'enablement' && (
+              <svg viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 12.5A3.5 3.5 0 0 1 12.5 9H24v28H12.5A3.5 3.5 0 0 0 9 40.5v-28Z" />
+                <path d="M39 12.5A3.5 3.5 0 0 0 35.5 9H24v28h11.5a3.5 3.5 0 0 1 3.5 3.5v-28Z" />
+                <path d="M14 17h5" />
+                <path d="M14 23h5" />
+                <path d="m29 21 3 3 5-6" />
+              </svg>
+            )}
+          </div>
+          <div class="advantage-copy">
+            <h3 class="advantage-title">{item.title}</h3>
+            <p class="advantage-caption">{item.tag}</p>
+          </div>
+        </div>
+      </div>
+    ))}
+  </div>
+</section>
+
+<style>
+  .advantages-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 2.5rem 2.25rem;
+  }
+
+  .advantage-item {
+    display: flex;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .advantage-pill {
+    width: 100%;
+    max-width: 15.5rem;
+    min-height: 17.5rem;
+    padding: 2.6rem 1.6rem;
+    border-radius: 9999px;
+    background: var(--paper-sunk);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1.25rem;
+    transition:
+      background-color var(--dur-ui) var(--ease-ui),
+      transform var(--dur-ui) var(--ease);
+  }
+
+  .advantage-icon {
+    color: var(--muted);
+    opacity: 0.78;
+    transition:
+      color var(--dur-ui) var(--ease-ui),
+      opacity var(--dur-ui) var(--ease-ui),
+      transform var(--dur-ui) var(--ease);
+  }
+
+  .advantage-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .advantage-title {
+    margin: 0;
+    font-family: var(--font-text);
+    font-size: 1.25rem;
+    font-weight: 500;
+    line-height: 1.25;
+    color: var(--ink);
+  }
+
+  .advantage-caption {
+    margin: 0.35rem 0 0;
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    line-height: 1.45;
+    color: var(--muted);
+    text-wrap: balance;
+  }
+
+  .advantage-item:hover .advantage-pill {
+    background: var(--forest-tint);
+    transform: translateY(-3px);
+  }
+
+  .advantage-item:hover .advantage-icon {
+    color: var(--forest);
+    opacity: 1;
+    transform: scale(1.06);
+  }
+
+  @media (max-width: 960px) {
+    .advantages-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.75rem 1.25rem;
+    }
+
+    .advantage-pill {
+      max-width: 14.5rem;
+      min-height: 16rem;
+      padding: 2.15rem 1.25rem;
+      gap: 1rem;
+    }
+
+    .advantage-title {
+      font-size: 1.125rem;
+    }
+
+    .advantage-caption {
+      font-size: 0.8125rem;
+    }
+  }
+</style>

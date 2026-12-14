@@ -1,0 +1,53 @@
+---
+import { getEntry } from 'astro:content';
+
+const site = await getEntry('site', 'site');
+const data = site?.data;
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p class="note">{data?.footerNote} · {year}</p>
+    <div class="links">
+      {data?.contactEmail && <a href={`mailto:${data.contactEmail}`}>{data.contactEmail}</a>}
+      {data?.linkedInUrl && (
+        <a href={data.linkedInUrl} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      )}
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    border-top: var(--bd-hairline);
+    margin-top: var(--s-9);
+  }
+
+  .footer-inner {
+    max-width: var(--container);
+    margin: 0 auto;
+    padding: var(--s-6) var(--gutter);
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-4);
+    align-items: center;
+    justify-content: space-between;
+    color: var(--muted);
+    font-size: var(--t-sm);
+  }
+
+  .links {
+    display: flex;
+    gap: var(--s-5);
+  }
+
+  .links a {
+    color: var(--muted);
+    text-decoration: none;
+  }
+
+  .links a:hover {
+    color: var(--forest-deep);
+  }
+</style>

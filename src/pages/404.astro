@@ -1,0 +1,85 @@
+---
+// C5: there was no 404, so a mistyped or stale URL fell through to the Pages
+// default — an unstyled page with no navigation off it. On a site whose whole
+// job is that a recruiter who followed a link stays on it, a dead end is a
+// lost visitor.
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Page not found — Sebastian Moronta"
+  description="That page doesn't exist. The work, an about page and contact details are all one click away."
+  noindex={true}
+>
+  <section class="notfound">
+    <p class="code">404</p>
+    <h1 class="heading">That page doesn't exist</h1>
+    <p class="body">
+      It may have moved, or the link may have been mistyped. Everything on the site is one click
+      from here.
+    </p>
+    <nav class="links" aria-label="Recovery links">
+      <a href="/">Home</a>
+      <a href="/work">Work</a>
+      <a href="/about">About</a>
+      <a href="/contact">Contact</a>
+    </nav>
+  </section>
+</BaseLayout>
+
+<style>
+  .notfound {
+    max-width: var(--measure);
+    margin: 0 auto;
+    padding: var(--s-9) var(--gutter) var(--s-8);
+  }
+
+  /* Rule 4: display type has four uses. This is a page title, which is one of
+     them, and it clears the 28px floor. */
+  .code {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: var(--d-title);
+    line-height: var(--lh-display);
+    letter-spacing: var(--ls-display);
+    color: var(--forest);
+  }
+
+  .heading {
+    margin: var(--s-3) 0 var(--s-4);
+    padding-top: var(--s-5);
+    border-top: var(--bd-structural);
+    font-family: var(--font-text);
+    font-weight: 700;
+    font-size: var(--t-xl);
+    color: var(--ink);
+  }
+
+  .body {
+    margin: 0 0 var(--s-6);
+    font-size: var(--t-md);
+    line-height: var(--lh-body);
+    color: var(--muted);
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-3);
+  }
+
+  .links a {
+    display: inline-block;
+    padding: var(--s-2) var(--s-4);
+    border: var(--bd-hairline);
+    border-radius: var(--r-1);
+    text-decoration: none;
+    font-size: var(--t-sm);
+    color: var(--forest-deep);
+  }
+
+  .links a:hover {
+    border-color: var(--forest);
+    color: var(--forest-deep);
+  }
+</style>

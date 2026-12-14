@@ -1,0 +1,151 @@
+---
+// Narrative overview, education, projects, and earlier experience.
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="About — Sebastian Moronta"
+  description="Revenue operations built from inside a single channel, then from a seat that touched every part of the company."
+>
+  <article class="about">
+    <header class="about-header">
+      <h1 class="page-title">About</h1>
+    </header>
+
+    <section class="prose">
+      <p>
+        I'm Sebastian Moronta. I spent five years at Voice Media Group building the operational and
+        analytical backbone of a $40M, 200-person revenue organization: first from inside a single
+        channel, then from a seat that touched all five divisions.
+      </p>
+      <p>
+        Three roles took me there: partner channel coordinator, partner channel manager, and a
+        director-level seat covering sales strategy, analytics, and enablement company-wide. The work
+        depended on building systems a room full of executives would act on, then defending them when
+        that got hard.
+      </p>
+      <p>
+        The systems outlived my tenure. IT specced my three-system reporting model into the incoming
+        CRM/ERP, my successor ran the multi-agent training system until late 2026 to form the base
+        for the company's Google Workspace agent, and the redesigned 90-day onboarding roadmap launched
+        cleanly across markets. That's the test I hold the work to: it has to survive me leaving the room.
+      </p>
+      <p>
+        The full arc, with the numbers, is on the <a href="/work">work</a> page.
+      </p>
+    </section>
+
+    <section class="credentials">
+      <h2 class="section-heading">Education</h2>
+      <div class="entry">
+        <p class="entry-title">Master of Communications and Media Management (M.C.M.M.)</p>
+        <p class="entry-meta">Colorado State University · 2019–2021</p>
+        <p class="entry-body">Research design, media analytics, and data visualization for decision-making.</p>
+      </div>
+      <div class="entry">
+        <p class="entry-title">B.S., Business Management &amp; Organizational Leadership</p>
+        <p class="entry-meta">University of Massachusetts Dartmouth · 2019</p>
+        <p class="entry-body">Minor in Creative Writing.</p>
+      </div>
+    </section>
+
+    <section class="credentials">
+      <h2 class="section-heading">Projects</h2>
+      <div class="entry">
+        <p class="entry-title">Campus disc golf course</p>
+        <p class="entry-meta">UMass Dartmouth · 2016–2018</p>
+        <p class="entry-body">
+          Coordinated five campus organizations to secure funding and build a 9-hole course on unused
+          campus land. Authored the budget-hearing application and the founding club constitution, and
+          founded the players' group that still runs it, now more than four times its original size,
+          hosting community events and fundraisers.
+        </p>
+      </div>
+    </section>
+
+    <section class="credentials">
+      <h2 class="section-heading">Earlier experience</h2>
+      <div class="entry">
+        <p class="entry-title">Assistant Editor-in-Chief · The Torch, UMass Dartmouth</p>
+        <p class="entry-meta">2016–2019</p>
+        <p class="entry-body">
+          Co-led a 30+ person student newsroom, owning WordPress and digital operations. Built a backend
+          publishing template that enabled 100% weekly online coverage and grew web traffic 14% YoY. Two
+          promotions in three years.
+        </p>
+      </div>
+    </section>
+  </article>
+</BaseLayout>
+
+<style>
+  .about {
+    max-width: var(--container);
+    margin: 0 auto;
+    padding: var(--s-8) var(--gutter);
+  }
+
+  .page-title {
+    margin: 0 0 var(--s-7);
+    font-family: var(--font-display);
+    font-size: var(--d-title);
+    line-height: var(--lh-display);
+    letter-spacing: var(--ls-display);
+    color: var(--ink);
+  }
+
+  .prose {
+    max-width: var(--measure);
+    margin: 0 0 var(--s-9);
+  }
+
+  .prose p {
+    margin: 0 0 var(--s-4);
+    font-size: var(--t-lg);
+    line-height: var(--lh-body);
+  }
+
+  .prose a {
+    color: var(--forest-deep);
+  }
+
+  .credentials {
+    max-width: var(--measure);
+    border-top: var(--bd-structural);
+    padding-top: var(--s-5);
+    margin-bottom: var(--s-8);
+  }
+
+  .section-heading {
+    margin: 0 0 var(--s-5);
+    font-family: var(--font-text);
+    font-weight: 700;
+    font-size: var(--t-xl);
+    color: var(--ink);
+  }
+
+  .entry {
+    margin-bottom: var(--s-5);
+  }
+
+  .entry-title {
+    margin: 0;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .entry-meta {
+    margin: var(--s-1) 0;
+    color: var(--muted);
+    font-size: var(--t-sm);
+    text-transform: uppercase;
+    letter-spacing: var(--ls-label);
+  }
+
+  .entry-body {
+    margin: var(--s-2) 0 0;
+    color: var(--ink);
+    font-size: var(--t-md);
+    line-height: var(--lh-body);
+  }
+</style>

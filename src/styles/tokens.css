@@ -1,0 +1,208 @@
+/* ============================================================================
+   sebastianmoronta.com — design tokens
+   Locked Phase 1, 2026-08-29. This file IS the design system (CLAUDE.md rule 5).
+
+   No hardcoded values anywhere else in the codebase. Every colour, type step,
+   space, radius, duration and border comes from here. That is what makes the
+   palette a five-minute post-launch change instead of a redesign.
+
+   Three rules this file enforces structurally:
+     Rule 3 — green carries STRUCTURE. --bd-structural is forest. Incidental
+              lines use --rule / --rule-strong and are never green.
+     Rule 4 — display type has four uses and a 28px floor. The only display
+              steps that exist are --d-mark, --d-section, --d-title, --d-stat.
+              If you need a fifth, you are using display type as a workhorse.
+     Rule 5 — light theme only in v1. There is no dark block. Adding one is a
+              v2 decision, not a stylesheet tweak.
+   ========================================================================= */
+
+:root {
+
+  /* ---- Colour ------------------------------------------------------------
+     Contrast measured against #FFFFFF, WCAG 2.1 relative luminance:
+       ink          17.34:1   AAA
+       forest-deep  12.50:1   AAA
+       forest        6.87:1   AA  (also 6.87:1 for paper reversed out of forest)
+       muted         6.24:1   AA
+     Every text pairing in the system clears AA at body size.                */
+
+  --paper:        #FFFFFF;  /* the ground. Majority of every page.           */
+  --paper-sunk:   #F6F8F7;  /* banded sections only (quote band, scope band) */
+  --ink:          #101D18;  /* body text. Never green.                       */
+  --muted:        #55645D;  /* secondary text, stat labels, captions         */
+  --rule:         #E2E7E3;  /* hairlines: card outlines, dashed sub-rules    */
+  --rule-strong:  #CBD5CF;  /* table row separators — structure-bearing but
+                               still 4.57:1 subordinate to forest, so the
+                               green keeps meaning something                 */
+  --forest:       #26663F;  /* accent · structural rules · display numerals  */
+  --forest-deep:  #123B27;  /* hover, pressed, links in running text         */
+  --forest-tint:  #EBF2ED;  /* fills, chips, the reserved panel              */
+
+  --focus:        var(--forest);
+
+  /* ---- Type: families ---------------------------------------------------- */
+
+  /* Anton — single static weight, no variable axes. Four uses only.
+     Cap height 0.859em, x-height 0.732em: it sets ~25% larger than a normal
+     grotesque at the same font-size. The scale below is built to Anton's
+     metrics, not to generic ones.
+     Numeral note: nine of ten digits are 494/1000 units; the 1 is 331.
+     Display figures must therefore be per-cell left-aligned and never stacked
+     or right-aligned into a column. See --stat-* and --secnum-w below.        */
+  --font-display: 'Anton', 'Arial Narrow', 'Helvetica Neue', sans-serif;
+
+  /* Literata — variable, opsz 7–72, wght 200–900. Carries all lowercase, all
+     body copy and EVERY table of figures on the site, because Anton has no
+     tabular figure feature and cannot. x-height 0.507em, drawn for screen.    */
+  --font-text: 'Literata', Georgia, 'Times New Roman', serif;
+
+  /* Manrope — variable 200–800. Geometric sans for nav links, uppercase labels,
+     card titles, timeline subtitles, and attributions.                         */
+  --font-sans: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* ---- Type: text scale (Literata) --------------------------------------- */
+  --t-2xs:  0.75rem;     /* 12px — legal, meta, footer                        */
+  --t-xs:   0.8125rem;   /* 13px — uppercase labels ONLY, never running text  */
+  --t-sm:   0.9375rem;   /* 15px — captions, table cells, stat labels         */
+  --t-md:   1.0625rem;   /* 17px — body. A serif needs the extra pixel.       */
+  --t-lg:   1.25rem;     /* 20px — lede / standfirst                          */
+  --t-xl:   1.5rem;      /* 24px — subheads. Text face, not display.          */
+
+  /* ---- Type: display scale (Anton) — Rule 4, 28px floor ------------------- */
+  --d-mark:     1.75rem;                       /* 28px — wordmark             */
+  --d-section:  1.75rem;                       /* 28px — section numbers      */
+  /* CEILINGS RAISED 2026-09-03, and the reason was measured rather than felt.
+     At a 1425px viewport the hero title's ink was 525px inside a 1032px box:
+     507px of headroom, 49% of the line unused, because the 4rem ceiling
+     stopped the clamp well before the container did. The largest element on
+     the page was running at half the width available to it, which is what
+     read as timid next to a reference layout.
+     Both vw coefficients also rose, since the old ones were being suppressed
+     by the ceiling at any viewport past ~1160px. The floors are untouched:
+     small screens behave exactly as before.                                  */
+  --d-title:    clamp(2.5rem, 7vw, 6rem);      /* 40→96px — titles ≤24 chars  */
+  --d-stat:     clamp(3.25rem, 7.5vw, 6rem);   /* 52→96px — hero numerals     */
+  /* The reduced mark sets at --d-mark inside a --mark-field square, so the
+     monogram needs no exemption from the floor.                              */
+  /* Minimum comfortable tap target. WCAG 2.5.8 sets the floor at 24px; 44px is
+     the size a thumb actually hits. Added in the mobile pass, 2026-09-03, after
+     measuring the nav links at 21px tall - three small targets in a row in the
+     top corner, which is the least accurate place on a phone screen. Costs no
+     layout: the nav row is already --mark-field tall.                          */
+  --tap-min: 2.75rem;                          /* 44px                            */
+
+  --mark-field: 3rem;                          /* 48px forest square, SM reversed */
+
+  /* ---- Type: line height and tracking ------------------------------------ */
+  --lh-display: 0.98;   /* Anton is tall; anything looser opens gaps          */
+  --lh-tight:   1.15;
+  --lh-snug:    1.4;
+  --lh-body:    1.65;   /* Literata at 17px                                   */
+  --ls-display: 0.01em;
+  --ls-label:   0.12em; /* uppercase small-caps labels                        */
+  --ls-body:    0;
+
+  --measure:        66ch;
+  --measure-narrow: 46ch;
+
+  /* ---- Space (4px base) --------------------------------------------------- */
+  --s-1:  0.25rem;  /*   4 */
+  --s-2:  0.5rem;   /*   8 */
+  --s-3:  0.75rem;  /*  12 */
+  --s-4:  1rem;     /*  16 */
+  --s-5:  1.5rem;   /*  24 */
+  --s-6:  2rem;     /*  32 */
+  --s-7:  3rem;     /*  48 */
+  --s-8:  4.5rem;   /*  72 */
+  --s-9:  7rem;     /* 112 */
+  --s-10: 10rem;    /* 160 */
+
+  /* 1080px -> 1280px, 2026-09-03. At a 1425px viewport the old container used
+     72% of the width; this uses 87%. Prose is NOT affected and must not be:
+     --measure (66ch) governs every column of running text, so the case-study
+     pages keep the single 651px column they were just corrected to. What
+     widens is the furniture that should be wide — the hero composition, the
+     stat rail, the work grid and the nav.                                    */
+  --container: 1296px;
+  --gutter:    var(--s-5);
+
+  /* ---- Borders — Rule 3 lives here ---------------------------------------- */
+  --bd-structural: 2px solid var(--forest);      /* section rules,
+                                                    table heads, card tops    */
+  --bd-divider:    1px solid var(--ink);         /* architectural dividers    */
+  --bd-incidental: 1px solid var(--rule-strong); /* table row separators      */
+  --bd-hairline:   1px solid var(--rule);        /* card outlines, sub-rules  */
+  --topbar-h:      6px;
+
+  /* ---- Radius — the system is square -------------------------------------- */
+  --r-0: 0;
+  --r-1: 2px;   /* chips and tags. The only curve in the system besides the arch. */
+
+  /* ---- Hairline widths ----------------------------------------------------
+     Folded in 2026-08-31 (rule 5, C5). These were hardcoded literals in
+     global.css and ScrollProgressRail.astro.                                 */
+  --bw-focus:   2px;    /* :focus-visible outline                             */
+  --focus-off:  2px;    /* :focus-visible outline-offset                      */
+  --rail-w:     3px;    /* scroll-progress rail track                         */
+
+  /* ---- Grid minimums ------------------------------------------------------ */
+  --focus-col-min: 220px;  /* FocusGrid auto-fit floor                        */
+
+  /* ---- Portrait frame ------------------------------------------------------
+     Rounded pill frame carrying an offset hairline ring around the portrait. */
+  --portrait-r:      9999px;
+  --portrait-aspect: 4 / 5;
+  --portrait-w:      28rem; /* 448px outer pill frame                         */
+  --portrait-pad:    1.625rem; /* 26px breathing gap between ring and image   */
+
+  /* ---- Stat rail ----------------------------------------------------------
+     Four values maximum on the home rail, two-by-two below --bp-sm.
+     Per-cell left aligned under its own structural rule. Never a stacked
+     column — that is where Anton's narrow 1 would show.                      */
+  --stat-cols:  4;
+  --stat-label-w: 26ch;  /* stat-label measure. Widened from 22ch 2026-08-31:
+                            the B2 rail labels name an outcome or a user and
+                            run longer than the old input-style labels, which
+                            stacked to four lines at 22ch.                    */
+  --secnum-w:   2.25ch;  /* fixes 01 (825u) against 02–08 (988u) so the
+                            heading beside it never shifts                    */
+
+  /* ---- Scroll affordance --------------------------------------------------
+     For figures too wide for the prose column, which scroll inside their own
+     box while the page never scrolls sideways (mobile pass, 2026-09-03). A
+     box that is simply clipped at the right edge reads as broken rather than
+     as scrollable, so the edges carry a shadow that appears only when there
+     is more to see and fades out at each end.
+
+     Declared as explicit rgba pairs rather than `transparent` end-stops: in
+     several engines `transparent` resolves to rgba(0,0,0,0) and the gradient
+     interpolates through grey, which puts a dirty smudge on a white ground.
+     The fade colour has to match the visible one.                            */
+  --scroll-cue:      rgba(16, 29, 24, 0.13);   /* --ink at low alpha           */
+  --scroll-cue-end:  rgba(16, 29, 24, 0);
+  --scroll-mask:     rgba(255, 255, 255, 1);   /* --paper                      */
+  --scroll-mask-end: rgba(255, 255, 255, 0);
+  --scroll-cue-w:    0.875rem;
+  --scroll-mask-w:   2rem;
+  --backdrop:        rgba(16, 29, 24, 0.32);   /* modal drawer scrim           */
+  --shadow-drawer:   -12px 0 36px rgba(16, 29, 24, 0.12);
+
+  /* ---- Motion -------------------------------------------------------------- */
+  --ease:      cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-ui:   ease-in-out;
+  --dur-fast:  160ms;
+  --dur:       280ms;
+  --dur-ui:    300ms;
+  --dur-slow:  620ms;
+  --reveal-y:  22px;   /* scroll-reveal travel                                */
+
+  /* ---- Breakpoints (reference — @media cannot read custom properties) ------
+     --bp-sm 720px   stat rail goes two-by-two, arch goes full width
+     --bp-md 960px   flanking labels stop flanking and stack under the arch   */
+  --bp-sm: 720px;
+  --bp-md: 960px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur-fast: 0ms; --dur: 0ms; --dur-ui: 0ms; --dur-slow: 0ms; --reveal-y: 0px; }
+}

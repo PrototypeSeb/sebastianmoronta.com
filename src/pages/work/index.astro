@@ -1,0 +1,50 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CaseCard from '../../components/CaseCard.astro';
+
+const caseStudies = (await getCollection('case-studies', ({ data }) => data.published)).sort(
+  (a, b) => a.data.order - b.data.order
+);
+---
+
+<BaseLayout title="Work — Sebastian Moronta" description="Case studies and a role retrospective from five years at Voice Media Group.">
+  <section class="work-index">
+    <h1 class="page-title">My Work</h1>
+    <div class="work-grid">
+      {caseStudies.map((entry, idx) => (
+        <CaseCard entry={entry} index={idx} headingLevel="h2" />
+      ))}
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .work-index {
+    max-width: var(--container);
+    margin: 0 auto;
+    padding: var(--s-8) var(--gutter);
+  }
+
+  .page-title {
+    margin: 0 0 var(--s-7);
+    font-family: var(--font-display);
+    font-size: var(--d-title);
+    line-height: var(--lh-display);
+    letter-spacing: var(--ls-display);
+    color: var(--ink);
+  }
+
+  .work-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 3rem 3.5rem;
+  }
+
+  @media (max-width: 820px) {
+    .work-grid {
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+    }
+  }
+</style>

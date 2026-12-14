@@ -1,0 +1,98 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { kindLabel } from '../lib/kindLabel';
+
+interface Props {
+  entry: CollectionEntry<'case-studies'>;
+  index?: number;
+  headingLevel?: 'h2' | 'h3';
+}
+
+const { entry, index = 0, headingLevel = 'h3' } = Astro.props;
+const { displayTitle, labelLine, dek, kind, category } = entry.data;
+const Heading = headingLevel;
+---
+
+<a href={`/work/${entry.id}`} class="case-card" data-reveal style={`--reveal-i: ${index % 2}`}>
+  <div class="card-top">
+    <span class="kind">{kindLabel(kind, category)}</span>
+    <span class="arrow" aria-hidden="true">→</span>
+  </div>
+  <Heading class="title">{displayTitle}</Heading>
+  <p class="label">{labelLine}</p>
+  {dek && <p class="dek">{dek}</p>}
+</a>
+
+<style>
+  .case-card {
+    display: flex;
+    flex-direction: column;
+    border-top: var(--bd-structural);
+    padding: var(--s-5) 0 var(--s-4);
+    text-decoration: none;
+    color: inherit;
+    transition: border-color var(--dur-ui) var(--ease-ui);
+  }
+
+  .card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--s-3);
+  }
+
+  .kind {
+    color: var(--muted);
+    font-family: var(--font-sans);
+    font-size: var(--t-xs);
+    text-transform: uppercase;
+    letter-spacing: var(--ls-label);
+  }
+
+  .arrow {
+    font-family: var(--font-sans);
+    font-size: 1.125rem;
+    color: var(--muted);
+    transition: transform var(--dur-ui) var(--ease), color var(--dur-ui) var(--ease-ui);
+  }
+
+  .title {
+    margin: 0 0 var(--s-2);
+    font-family: var(--font-display);
+    font-size: clamp(2.1rem, 4.2vw, 3.6rem);
+    line-height: var(--lh-display);
+    letter-spacing: var(--ls-display);
+    color: var(--ink);
+    transition: color var(--dur-ui) var(--ease-ui);
+  }
+
+  .label {
+    margin: 0 0 var(--s-3);
+    color: var(--muted);
+    font-family: var(--font-sans);
+    font-size: var(--t-xs);
+    text-transform: uppercase;
+    letter-spacing: var(--ls-label);
+  }
+
+  .dek {
+    margin: 0;
+    color: var(--muted);
+    font-size: var(--t-sm);
+    line-height: var(--lh-body);
+    max-width: var(--measure-narrow);
+  }
+
+  .case-card:hover {
+    border-top-color: var(--forest-deep);
+  }
+
+  .case-card:hover .title {
+    color: var(--forest-deep);
+  }
+
+  .case-card:hover .arrow {
+    color: var(--forest);
+    transform: translateX(4px);
+  }
+</style>

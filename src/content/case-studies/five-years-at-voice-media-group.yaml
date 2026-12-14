@@ -1,0 +1,141 @@
+# CS-01 — role retrospective across three roles at Voice Media Group.
+
+title: "Five years at Voice Media Group"
+# "Coordinator to director" — 23 chars, longest word 11. Rule 4 satisfied.
+# Decided 2026-08-31 (B3/D4), replacing "Three roles, five years". It passes
+# the stranger test better: no context required, it is a promotion arc, and it
+# is the one fact about this piece a hiring manager registers in two seconds.
+# The labelLine below is unchanged and now carries the tenure the old display
+# title was spending itself on. The full `title` keeps the employer and the
+# span for search, which the display title no longer does. Slug unchanged.
+displayTitle: "Coordinator to director"
+kind: retrospective
+category: work
+labelLine: "VOICE MEDIA GROUP · NOV 2021 – JUL 2026"
+dek: "A retrospective rather than a case study. Three roles, five years, and a company-wide mandate at the end of it."
+intro: |
+  I joined Voice Media Group in November 2021 and left in July 2026. Three roles in that time: partner
+  channel coordinator, then partner channel manager, then a director-level seat covering sales strategy
+  and operations across the whole company.
+order: 1
+published: true
+metaDescription: "Three roles in five years at Voice Media Group: channel coordinator, channel manager, then a director-level seat spanning the whole company."
+
+stats:
+  - value: "$4.6M"
+    label: "annual channel revenue, owned end to end"
+    ledgerRow: "Resume-Master.csv#Partner Channel Manager"
+  - value: "333"
+    label: "concurrent campaigns, up from 125"
+    ledgerRow: "Resume-Master.csv#Campaign volume growth"
+  - value: "80"
+    label: "partner markets"
+    ledgerRow: B3
+  - value: "6"
+    label: "years of records, three systems joined"
+    ledgerRow: H1
+
+beats:
+  - heading: "2021–2022 · Coordinator"
+    body: |
+      I started underneath the product. Over seven months I built the reseller channel's first
+      white-label enablement library across seven digital products, cutting manual collateral rework
+      for 30 to 35 partner sales teams.
+
+      I ran end-to-end Salesforce pipeline operations across roughly 90 accounts and 200+ reps,
+      supported around 100 live client pitches, and launched Device ID across a new sales cohort where
+      over 50% of teams closed clients in 60 days. That early execution earned my promotion to Partner
+      Channel Manager in seven months.
+    linkOuts: []
+    ledgerRows: [L1, L2, L3, L4, L5, L6]
+
+  - heading: "2022–2025 · Partner channel manager"
+    body: |
+      In June 2022 I took over our largest organic SEO partnership. A national partner sold our
+      services under their own brand to their own clients, and I owned that relationship end to end
+      for nearly three years.
+
+      Measured May 2022 to May 2025, the channel grew from 125 concurrent monthly orders to 333, and
+      roughly 2.5x in revenue, at about 35% compound annual growth. Those are run-rate figures. It
+      finished at a $4.6M annual run rate in wholesale revenue across 80 partner markets.
+
+      On the operational side, I streamlined a pre-sales engine producing 1,500+ audits a year and
+      roughly 85 opportunities a month by cutting two redundant tools into SEMrush, syncing partner
+      templates to project management software, and launching self-serve rep tools. Peak throughput
+      hit 350 completed audits in February 2025, with 43% turned in three days or fewer. On new
+      business I prepped decks, briefed partner sellers, delivered 80%+ of live client calls, and
+      owned follow-up into onboarding.
+
+      I also built two production Looker Studio dashboards during these years. One gave both our
+      leadership and the partner company's C-suite live visibility into pipeline conversion, active
+      revenue, and escalations. The other was a company-wide Client Services Health Check dashboard
+      that leadership used to guide account-manager compensation, raises, and escalation processes.
+      Escalations stayed under 3% of accounts starting six months into the role.
+
+      Six semiannual business reviews went to the partner's executive team, built and delivered start
+      to finish on a six-year channel data model I built from scratch. They ran as one continuous
+      argument: diagnosis, goal-setting, results, and expansion. In the second-to-last review I
+      pitched workflow optimizations against competing SEO vendors to win their UK and Canada
+      expansion - roughly 55 campaigns as of November 2026.
+
+      Our public position on AI in content inverted three times, and I wrote all three versions. The
+      market moved underneath us, and the job was to move with it without spending partner trust.
+
+      None of this came with direct reports. I guided a matrixed account-management team that grew
+      from 4 shared reps to 9 dedicated reps through daily scrums and coaching, and the managers who
+      owned them acted on my performance recommendations.
+    linkOuts:
+      - label: "Reversing a churn spike"
+        slug: "reversing-a-churn-spike"
+    ledgerRows: [A4, A7, A9, B3, B6, B7, B8, B9, C7, E5, I1, I2, J2, R5]
+
+  - heading: "2025–2026 · Director"
+    body: |
+      In April 2025 I moved into a director-level seat covering sales strategy, analytics, and
+      enablement across a $40M, 200-person organization - five divisions, 12+ teams, and ~65 active
+      sellers - alongside two VPs of Sales and direct C-suite reporting.
+
+      IT's development backlog was consumed by a multi-year ERP migration, so I built the unified
+      reporting layer myself: three systems that shared no common identifier, joined on a custom
+      surrogate key with entity resolution for sellers holding multiple CRM identities. Roughly
+      145,000 activity records, 193 sellers, six years. I built the Seller Revenue Dashboard in Looker
+      Studio on top of it, putting calls, meetings, and opportunities beside revenue for the first
+      time and cutting 2 to 3 hours of manual weekly executive reporting.
+
+      That model answered how long a new sales hire takes to pay for itself. Across the post-2020 hire
+      cohort the median was seven months to the first revenue benchmark and about eight to sustained
+      profitability. Across six years of hiring data (15 to 20 sales hires a year), prior sales
+      experience didn't accelerate ramp on leading or lagging indicators. Within 60 days I partnered
+      with our two VPs to shift regional hiring criteria toward digital marketing experience, then
+      audited a flawed onboarding rollout through multi-stakeholder post-mortems and rebuilt a
+      day-by-day 90-day roadmap around manager visibility and split corporate/local delivery.
+
+      Enablement was the rest of the seat. I delivered weekly training across five divisions (45+
+      hour-long sessions, 30+ small-group workshops, and four 6-8 hour in-market events), organized a
+      3+ hour live annual conference session directing 12+ contributors for 200+ employees, and led
+      the full migration from Absorb LMS to TalentLMS to cut annual LMS spend by ~35%. I also rolled
+      out the company's first tested sales AI prompt library and turned weekly training prep into a
+      four-agent system with provenance gating, conflict-halt, and mandatory human verification. That
+      cut weekly prep from 6-10 hours to under 4 hours.
+
+      The work outlived my exit. IT specced the reporting model into the incoming CRM/ERP, Onboarding
+      v2 launched cleanly across markets, and my successor ran the training agent until late 2026,
+      laying the foundation for the company's current Google Workspace agent.
+    linkOuts:
+      - label: "When a new hire starts paying off"
+        slug: "building-the-data-layer"
+      - label: "Built to be handed off"
+        slug: "quality-messaging-delivered-on-time"
+    ledgerRows: [F1, F2, F3, F4, F5, F6, F7, F8, F9, F10, F11, F12, F13, G1, G3, G4, H1, H2, H3, H6, H11, H12, J4, J6, J9, J10, J11]
+
+pullQuote: "Over the course of his time with us, Sebastian advanced through three roles, excelling in each and earning the opportunity to take on more responsibility every step of the way."
+pullQuoteAttribution: "Stuart Folb, CRO, Voice Media Group"
+
+# DOES NOT RENDER — non-rendering ledger trace (see PUBLICATION-GATE.md check 5).
+ledgerNote: |
+  METRICS TRACE:
+  - Channel growth ($4.6M annual wholesale run rate, 125 -> 333 concurrent orders, ~2.5x revenue,
+    ~35% CAGR over 36 months, May 2022 - May 2025): ledger rows A9, B3, B4.
+  - Profitability benchmark (~8 months median for post-2020 hires): ledger row H6 (REV5).
+  - Pull quote: verified verbatim from recommendation letter; explicit written permission for
+    public web attribution is on file.

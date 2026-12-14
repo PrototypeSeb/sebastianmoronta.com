@@ -1,0 +1,303 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import StatRail from '../../components/StatRail.astro';
+import SectionNumber from '../../components/SectionNumber.astro';
+import DataPanels from '../../components/DataPanels.astro';
+import { renderMarkdown } from '../../lib/markdown';
+import { kindLabel } from '../../lib/kindLabel';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('case-studies', ({ data }) => data.published);
+  return entries.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { title, displayTitle, kind, category, labelLine, dek, intro, stats, beats, metaDescription, pullQuote, pullQuoteAttribution, artifactUrl, artifactLabel } = entry.data;
+const introHtml = intro ? renderMarkdown(intro) : null;
+
+// Index of the first beat carrying artifact panels. The synthetic-data
+// disclosure attaches there and nowhere else — see DataPanels.astro.
+const firstPanelBeat = beats.findIndex((b) => b.panels.length > 0);
+
+// An artifact can live on this site or off it. CS-06 is the first off-site one
+// (the cooking app on its own subdomain), which the artifactUrl schema comment
+// anticipated in Phase 3.
+//
+// Detected rather than declared, so there is no second CMS field to keep in
+// sync with the URL sitting next to it — an editor pasting an https:// link
+// gets the right behaviour without being asked a question they'd have to
+// answer consistently forever. An off-site artifact opens in a new tab so the
+// case study survives the click, and carries rel="noopener noreferrer":
+// noopener because a page opened with target="_blank" can otherwise reach back
+// through window.opener, and noreferrer so the destination is not handed the
+// referring URL.
+const artifactIsExternal = !!artifactUrl && /^https?:\/\//i.test(artifactUrl);
+---
+
+<BaseLayout title={`${title} — Sebastian Moronta`} description={metaDescription}>
+  <article class="case">
+    <header class="case-header">
+      <span class="kind">{kindLabel(kind, category)}</span>
+      <h1 class="title">{displayTitle}</h1>
+      <p class="label">{labelLine}</p>
+      {dek && <p class="dek">{dek}</p>}
+    </header>
+
+    {introHtml && <div class="intro" set:html={introHtml} />}
+
+    {stats.length > 0 && (
+      <div class="stats-wrap">
+        <StatRail stats={stats} />
+      </div>
+    )}
+
+    {/* The built artifact, above the beats on purpose (Phase 3). This piece
+        exists because the originals are unrecoverable, so the rebuilt model is
+        the evidence rather than an appendix to it. A recruiter who reads
+        nothing else should still land on it. Renders nothing when the field is
+        blank, which is every other piece today. */}
+    {artifactUrl && (
+      <a
+        class="artifact"
+        href={artifactUrl}
+        target={artifactIsExternal ? '_blank' : undefined}
+        rel={artifactIsExternal ? 'noopener noreferrer' : undefined}
+      >
+        <span class="artifact-kind">Built artifact</span>
+        <span class="artifact-label">
+          {artifactLabel ?? 'Open the artifact'}
+          {artifactIsExternal ? ' ↗' : ' →'}
+        </span>
+      </a>
+    )}
+
+    <div class="beats">
+      {beats.map((beat, i) => (
+        <section class="beat" data-reveal>
+          <h2 class="beat-heading">
+            <SectionNumber n={i + 1} />
+            {beat.heading}
+          </h2>
+          <div class="beat-body" set:html={renderMarkdown(beat.body)} />
+          {beat.panels.length > 0 && (
+            <DataPanels names={beat.panels} showNote={i === firstPanelBeat} />
+          )}
+          {beat.linkOuts.length > 0 && (
+            <div class="link-outs">
+              {beat.linkOuts.map((link) =>
+                link.slug ? (
+                  <a class="link-out" href={`/work/${link.slug}`}>{link.label} →</a>
+                ) : (
+                  <span class="link-out link-out-pending">{link.label} — coming soon</span>
+                )
+              )}
+            </div>
+          )}
+        </section>
+      ))}
+    </div>
+
+    {/* Pull quote from the recommendation letter, on the piece whose subject
+        the quote is about (A4). Role-only attribution until explicit written
+        permission for public web use exists — CLAUDE.md rule 2b. */}
+    {pullQuote && (
+      <figure class="pull-quote">
+        <blockquote>&#8220;{pullQuote}&#8221;</blockquote>
+        {pullQuoteAttribution && <figcaption>— {pullQuoteAttribution}</figcaption>}
+      </figure>
+    )}
+  </article>
+</BaseLayout>
+
+<style>
+  .case {
+    max-width: var(--container);
+    margin: 0 auto;
+    padding: var(--s-8) var(--gutter);
+  }
+
+  .case-header {
+    text-align: center;
+    max-width: var(--measure);
+    margin: 0 auto var(--s-8);
+  }
+
+  .kind {
+    display: inline-block;
+    color: var(--muted);
+    font-size: var(--t-xs);
+    text-transform: uppercase;
+    letter-spacing: var(--ls-label);
+    margin-bottom: var(--s-4);
+  }
+
+  .title {
+    margin: 0 0 var(--s-3);
+    font-family: var(--font-display);
+    font-size: var(--d-title);
+    line-height: var(--lh-display);
+    letter-spacing: var(--ls-display);
+    color: var(--ink);
+  }
+
+  .label {
+    margin: 0 0 var(--s-4);
+    color: var(--muted);
+    font-size: var(--t-xs);
+    text-transform: uppercase;
+    letter-spacing: var(--ls-label);
+  }
+
+  /* NO font-style: italic here, deliberately (C5, 2026-08-31).
+     fonts.css loads Literata roman only. `font-style: italic` on a family with
+     no italic face does not fall back gracefully — the browser SYNTHESIZES one
+     by shearing the roman, which on a serif is visibly wrong, and this is the
+     standfirst position on both case-study pages. The dek is already
+     distinguished by size, colour, centring and measure; it does not need a
+     slant, and a real slant is worth 110KB of extra font payload for one line
+     on two pages only if an italic is wanted elsewhere too.
+     If literata-italic-variable-latin.woff2 is ever added to fonts.css, this
+     rule and the `em` rule below both revert to italic. */
+  .dek {
+    margin: 0 auto;
+    color: var(--muted);
+    font-size: var(--t-lg);
+    line-height: var(--lh-snug);
+  }
+
+  .intro {
+    max-width: var(--measure);
+    margin: 0 auto var(--s-8);
+    font-size: var(--t-lg);
+    line-height: var(--lh-body);
+  }
+
+  .stats-wrap {
+    margin: 0 auto var(--s-8);
+    max-width: var(--container);
+  }
+
+  /* Rule 3: a card top border is in the structural column, so this one is
+     forest. The rest of the box is hairline — if every edge were green the
+     green would stop meaning anything. */
+  .artifact {
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-2);
+    max-width: var(--measure);
+    margin: 0 auto var(--s-8);
+    padding: var(--s-5);
+    border: var(--bd-hairline);
+    border-top: var(--bd-structural);
+    border-radius: var(--r-1);
+    background: var(--paper-sunk);
+    text-decoration: none;
+  }
+
+  .artifact-kind {
+    color: var(--muted);
+    font-size: var(--t-2xs);
+    text-transform: uppercase;
+    letter-spacing: var(--ls-label);
+  }
+
+  .artifact-label {
+    color: var(--forest-deep);
+    font-size: var(--t-lg);
+    line-height: var(--lh-snug);
+  }
+
+  .beats {
+    max-width: var(--measure);
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-8);
+  }
+
+  .beat {
+    border-top: var(--bd-structural);
+    padding-top: var(--s-5);
+  }
+
+  .beat-heading {
+    display: flex;
+    align-items: baseline;
+    gap: var(--s-3);
+    margin: 0 0 var(--s-4);
+    font-family: var(--font-text);
+    font-weight: 700;
+    font-size: var(--t-xl);
+    color: var(--ink);
+  }
+
+  .beat-body {
+    line-height: var(--lh-body);
+  }
+
+  .beat-body :global(p) {
+    margin: 0 0 var(--s-4);
+  }
+
+  .beat-body :global(p:last-child) {
+    margin-bottom: 0;
+  }
+
+  /* Same reason as .dek: `em` would otherwise render as sheared roman in
+     running body copy. Emphasis is carried by colour instead. Rule 3 is not
+     violated — this is type colour, not a rule. */
+  .beat-body :global(em) {
+    font-style: normal;
+    color: var(--forest-deep);
+  }
+
+  .link-outs {
+    margin-top: var(--s-5);
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-3);
+  }
+
+  .link-out {
+    display: inline-block;
+    padding: var(--s-2) var(--s-4);
+    border: var(--bd-hairline);
+    border-radius: var(--r-1);
+    text-decoration: none;
+    font-size: var(--t-sm);
+    color: var(--forest-deep);
+  }
+
+  .link-out-pending {
+    color: var(--muted);
+    cursor: default;
+  }
+
+  /* Structural top rule, matching the beats above it. Rule 3: this is a
+     section boundary, not an incidental separator. */
+  .pull-quote {
+    max-width: var(--measure);
+    margin: var(--s-8) auto 0;
+    padding-top: var(--s-5);
+    border-top: var(--bd-structural);
+  }
+
+  .pull-quote blockquote {
+    margin: 0;
+    font-size: var(--t-lg);
+    line-height: var(--lh-snug);
+    color: var(--ink);
+  }
+
+  .pull-quote figcaption {
+    margin-top: var(--s-4);
+    color: var(--muted);
+    font-size: var(--t-xs);
+    text-transform: uppercase;
+    letter-spacing: var(--ls-label);
+  }
+</style>

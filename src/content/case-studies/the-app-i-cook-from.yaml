@@ -1,0 +1,107 @@
+# CS-06. Personal, and the only evidence on the site that he ships software.
+#
+# displayTitle is 19 characters, longest word 7. Rule 4 satisfied. Both title
+# fields take the same string. "The cooking app" was the working name through
+# PRD §5 and it describes the object rather than the claim; what makes this
+# worth a slot is that he still cooks from it, so the title says so.
+#
+# NO STAT RAIL, DELIBERATELY. There are no numbers for this piece anywhere -
+# no recipe count, no user count, no load time that has been measured rather
+# than felt. Gate check 5 requires every figure to trace to a source, and the
+# honest consequence of having no sources is an empty rail, not an invented
+# one. `stats: []` and the template already guards on length. The artifact
+# link does the work a stat rail would have done, and does it better: the
+# reader can open the thing.
+#
+# THREE BEATS, NO REFLECTION BEAT. Same reasoning as CS-05. The material
+# Sebastian gave is origin, features and current state; there is no evidenced
+# "what I would do differently" and the project is still shipping, which is
+# the wrong moment for one anyway.
+title: The app I cook from
+displayTitle: The app I cook from
+kind: case-study
+category: personal
+# PRD §5 requires an explicit "last shipped" date, and this is the most
+# visible place for it. It is doing real work: a personal project with no date
+# on it reads as abandoned, and the whole claim here is that the thing is
+# alive.
+labelLine: PERSONAL PROJECT · LAST SHIPPED 26 AUGUST 2026
+dek: 'Years of meal planning lived in Notion until the interface became the limit. This is the version I built instead.'
+intro: ''
+order: 5
+published: true
+metaDescription: A weekly meal planner with recipe import, self-populating grocery lists and pantry tracking, built after years of running the same workflow in Notion.
+stats: []
+# THE FIRST EXTERNAL artifactUrl. The field was added in Phase 3 with this
+# piece named in its schema comment ("CS-06 will want the same treatment for
+# an external URL"), and work/[slug].astro now detects an absolute URL and
+# opens it in a new tab with rel="noopener noreferrer".
+#
+# THE PASSCODE IS ON THE BUTTON, not in the prose. PRD §5: "Print the demo
+# passcode on the case study page - a bare lock screen loses the click." The
+# button is the last thing a reader sees before the lock screen, so it is the
+# one place the code is certain to be read. Once is enough; repeating it in a
+# beat would be clutter.
+artifactUrl: https://cooking.sebastianmoronta.com
+artifactLabel: cooking.sebastianmoronta.com — demo passcode 0615
+beats:
+  - heading: Years of it in Notion
+    body: |-
+      I planned meals in Notion for years: recipes in one database, the week's plan in another, a
+      grocery list I rebuilt by hand most Sundays, and enough relations holding it together that
+      changing one part meant repairing three others.
+
+      It worked, which is why it lasted as long as it did. What it couldn't do was get out of its own
+      way: every screen was a database view doing an impression of an app. The distance between what
+      I wanted the thing to do and what a Notion page can be kept widening.
+
+      So I built the one I'd been describing.
+    linkOuts: []
+  - heading: What it actually does
+    body: |-
+      It plans a week of meals and produces the grocery list for it, which is the easy half to
+      describe. The parts I care about are underneath.
+
+      Recipes live in a library I can add to by pasting a link: the importer reads the page and fills
+      the fields. Adding something I found online is one step rather than twenty minutes of retyping.
+      The pantry tracker separates what I buy every week from what I restock once in a while, which is
+      the distinction that stops a grocery list asking whether I need olive oil. The list itself
+      splits by store section, or by store, which matters when half of it comes from a specialty
+      market.
+
+      There's a guided flow that filters by mood and fills a week in seconds. There's a cook mode that
+      holds the screen awake and walks a recipe one step at a time, and it takes a photo of the
+      finished plate without making me leave the page.
+    linkOuts: []
+  - heading: Still shipping
+    body: |-
+      It loads fast, the navigation is short, and it works on whatever device is nearest. None of that
+      is a feature exactly - it's the condition for using the thing at all, because a meal planner you
+      have to wait for is a meal planner you stop opening.
+
+      Last shipped on 26 August 2026. I still cook from it.
+    linkOuts: []
+ledgerNote: |-
+  SOURCE. Sebastian's own description, given 2026-09-03. There is no ledger row for any of this and
+  there should not be - the Metrics Ledger covers Voice Media Group, and this is a personal project
+  with no figures attached. That is also why `stats` is empty: gate check 5 says a figure without a
+  row does not ship, and the correct response to having no rows is to publish no figures rather than
+  to invent soft ones (a recipe count, a load time nobody measured).
+
+  WHAT WAS TRIMMED FROM HIS DESCRIPTION, AND WHY. He described the recipe importer as scraping
+  websites; the copy says it reads a page you paste a link to, which is the same mechanism described
+  by what it does for the reader rather than by how it fetches. Nothing else was softened.
+
+  WHAT WAS NOT ADDED. An early draft had the pantry tracker as "the part every other tool gets
+  wrong" and had him cooking from it "every week". He said neither. The first is a competitive claim
+  about products nobody has tested, the second is a frequency he did not state - both are the kind
+  of small invented detail the CS-05 note warns about, on a piece whose credibility rests entirely
+  on the reader being able to open the thing and check.
+
+  THE PASSCODE. 0615, given by Sebastian on 2026-09-03 for publication, per PRD §5. NOT TESTED - a
+  passcode is not something to type into a form on his behalf, so the copy asserts the code is
+  current on his word rather than on a verification. The app itself was confirmed live (200).
+  BACKLOG.md holds the read-only public demo mode that retires this passcode after the search.
+
+  GATE CHECKS. No partner or client names, no colleague names, no figures at all. The subdomain is
+  his own. Notion is named: a tool he chose to use, not a partner, a client or an employer.

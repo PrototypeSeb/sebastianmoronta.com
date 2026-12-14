@@ -1,0 +1,87 @@
+# Resume configuration and public showcase variants.
+#
+# Build the default public resume:
+#
+#   npm run generate:resume
+#
+# Build a specific variant:
+#
+#   npm run generate:resume -- --summary=<key>
+#
+# Private/company-specific variants can be kept outside this public repository
+# and supplied via `--variants-file=<path>` (or auto-loaded from
+# `../vault/04-resume-source/resume-variants.yaml` when present locally).
+#
+# `stock` is a reserved alias for `default`. An unknown variant key fails loudly
+# rather than silently falling back to `default`.
+#
+# Guardrails enforced by scripts/generate-resume.mjs:
+#   - Summary capped at `maxSentences` (3 sentences for 6-second recruiter scan).
+#   - Bullet IDs resolve from src/content/resume-bullets.yaml with role validation,
+#     unique order numbers, max one "no/zero direct reports" clause, and overlap warnings.
+#   - Skills order validates all categories from `skillsCatalog` plus `tools`.
+#   - Dynamic bolding (`highlights`) enforces exact substring matches, max 2/role, max 4/doc.
+#   - Voice 2026 lint rejects em dashes and flags trailing -ing participle clauses.
+
+maxSentences: 3
+
+defaultSubtitle: Revenue Operations · Sales Strategy & Analytics · Enablement · Digital Marketing
+
+skillsCatalog:
+  sales-channel:
+    label: Sales & Channel Leadership
+    body: Partner & reseller growth · client retention & renewal programs · pre-sales pitch support · cross-functional coaching (matrixed teams) · service-quality & escalation management
+  revops-analytics:
+    label: Revenue Operations & Analytics
+    body: Multi-source data analysis · executive BI dashboards · KPI & rep ramp modeling · pre-sales workflow optimization · vendor evaluation & tech stack consolidation
+  executive-comm:
+    label: Executive Communication
+    body: C-suite business reviews & live Q&A · cross-divisional alignment · commercial messaging & positioning · business writing & research design
+  enablement-ai:
+    label: Enablement & Applied AI
+    body: Sales curriculum & onboarding design · live training & conference delivery · AI workflow & multi-agent automation
+
+defaultSkillsOrder:
+  - sales-channel
+  - revops-analytics
+  - executive-comm
+  - enablement-ai
+  - tools
+
+defaultBullets:
+  director: [17B, 18A, 21A, 25A, 29A, 31A, 34A]
+  channel: [7D, 8C, 9A, 11A, 12A, 13A]
+  coordinator: [6C]
+  earlier: [3A, 4A]
+
+variants:
+  # General-purpose baseline published to public/resume.pdf.
+  default: >-
+    Sales operations and strategy leader who pairs frontline commercial
+    experience with hands-on analytics and practical AI automation. At a $40M,
+    200-person company, I grew a reseller channel 2.5x over 36 months to a
+    $4.6M annual run rate, delivered six C-suite business reviews, and ran
+    weekly sales training across five divisions. I turn complex data into
+    clear executive presentations, live dashboards, and practical workflows
+    teams actually use.
+
+  # Generic showcase variant illustrating modular reordering, tools, and highlights.
+  bi-analytics:
+    subtitle: Revenue Operations & Analytics · BI Architecture · Sales Strategy
+    tools: Salesforce · Looker Studio · Google Sheets · Microsoft Excel · Claude
+    skillsOrder: [revops-analytics, sales-channel, executive-comm, enablement-ai, tools]
+    bullets:
+      director: [21A, 22A, 24A, 17B, 25A, 31A]
+      channel: [7D, 10A, 11A, 8C, 9A, 12A]
+      coordinator: [6C]
+      earlier: [3A, 4A]
+    highlights:
+      - "~145,000 sales activities"
+      - "Looker Studio sales-performance dashboard"
+      - "$4.6M annual run rate"
+    summary: >-
+      Revenue operations director who builds the measurement layer executives
+      actually run on. Scaled a reseller channel 2.5x over 36 months to a $4.6M
+      annual run rate, then unified six years of CRM, revenue, and HR data into
+      three production BI dashboards. I build the data, get execs to approve the
+      plan, and see it through.

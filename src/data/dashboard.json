@@ -1,0 +1,1296 @@
+{
+  "meta": {
+    "synthetic": true,
+    "seed": 20260903,
+    "generatedFrom": "generate-synthetic-panel.mjs",
+    "counts": {
+      "sellers": 193,
+      "crmIdentities": 214,
+      "calls": 120928,
+      "meetings": 11718,
+      "opportunities": 10583,
+      "activityTotal": 143229,
+      "months": 78,
+      "years": 6,
+      "systems": 3
+    }
+  },
+  "entityResolution": {
+    "crmIdentities": 214,
+    "resolvedSellers": 193,
+    "multiIdentitySellers": 17,
+    "examples": [
+      {
+        "sellerId": "SLR-145",
+        "identities": [
+          "SLR-145",
+          "SLR-145-MIDMARKET",
+          "SLR-145-MKT08"
+        ]
+      },
+      {
+        "sellerId": "SLR-058",
+        "identities": [
+          "SLR-058",
+          "SLR-058-MKT10",
+          "SLR-058-MKT12"
+        ]
+      },
+      {
+        "sellerId": "SLR-150",
+        "identities": [
+          "SLR-150",
+          "SLR-150-STRATEGIC",
+          "SLR-150-RETAIL",
+          "SLR-150-PARTNER"
+        ]
+      }
+    ]
+  },
+  "ramp": {
+    "cohort": {
+      "label": "Sellers hired 2020 or later",
+      "n": 73,
+      "preWindowN": 120,
+      "censoredN": 38,
+      "excludedN": 120,
+      "excludedReason": "Hired before the revenue panel opens in January 2020, so the observed \"ramp\" is really months from hire date to the start of the data window, not to a revenue milestone. Excluded from every benchmark above."
+    },
+    "benchmarks": [
+      {
+        "key": "m50k",
+        "label": "$50k cumulative",
+        "n": 27,
+        "median": 7,
+        "mean": 6.8,
+        "min": 1,
+        "max": 13,
+        "histogram": [
+          {
+            "months": 1,
+            "count": 4
+          },
+          {
+            "months": 2,
+            "count": 2
+          },
+          {
+            "months": 3,
+            "count": 1
+          },
+          {
+            "months": 4,
+            "count": 1
+          },
+          {
+            "months": 5,
+            "count": 1
+          },
+          {
+            "months": 7,
+            "count": 5
+          },
+          {
+            "months": 8,
+            "count": 2
+          },
+          {
+            "months": 9,
+            "count": 5
+          },
+          {
+            "months": 10,
+            "count": 2
+          },
+          {
+            "months": 11,
+            "count": 2
+          },
+          {
+            "months": 12,
+            "count": 1
+          },
+          {
+            "months": 13,
+            "count": 1
+          }
+        ]
+      },
+      {
+        "key": "m100k",
+        "label": "$100k cumulative",
+        "n": 23,
+        "median": 10,
+        "mean": 10.3,
+        "min": 4,
+        "max": 17,
+        "histogram": [
+          {
+            "months": 4,
+            "count": 2
+          },
+          {
+            "months": 5,
+            "count": 3
+          },
+          {
+            "months": 7,
+            "count": 3
+          },
+          {
+            "months": 9,
+            "count": 1
+          },
+          {
+            "months": 10,
+            "count": 4
+          },
+          {
+            "months": 11,
+            "count": 2
+          },
+          {
+            "months": 13,
+            "count": 1
+          },
+          {
+            "months": 14,
+            "count": 3
+          },
+          {
+            "months": 15,
+            "count": 1
+          },
+          {
+            "months": 17,
+            "count": 3
+          }
+        ]
+      },
+      {
+        "key": "m200k",
+        "label": "$200k cumulative",
+        "n": 15,
+        "median": 15,
+        "mean": 14.9,
+        "min": 6,
+        "max": 30,
+        "histogram": [
+          {
+            "months": 6,
+            "count": 2
+          },
+          {
+            "months": 7,
+            "count": 2
+          },
+          {
+            "months": 8,
+            "count": 2
+          },
+          {
+            "months": 12,
+            "count": 1
+          },
+          {
+            "months": 15,
+            "count": 1
+          },
+          {
+            "months": 16,
+            "count": 1
+          },
+          {
+            "months": 19,
+            "count": 1
+          },
+          {
+            "months": 21,
+            "count": 2
+          },
+          {
+            "months": 23,
+            "count": 1
+          },
+          {
+            "months": 25,
+            "count": 1
+          },
+          {
+            "months": 30,
+            "count": 1
+          }
+        ]
+      },
+      {
+        "key": "mprofit",
+        "label": "Consistent profitability",
+        "n": 19,
+        "median": 10,
+        "mean": 11.5,
+        "min": 3,
+        "max": 35,
+        "histogram": [
+          {
+            "months": 3,
+            "count": 4
+          },
+          {
+            "months": 4,
+            "count": 2
+          },
+          {
+            "months": 5,
+            "count": 1
+          },
+          {
+            "months": 6,
+            "count": 2
+          },
+          {
+            "months": 10,
+            "count": 2
+          },
+          {
+            "months": 11,
+            "count": 1
+          },
+          {
+            "months": 12,
+            "count": 1
+          },
+          {
+            "months": 13,
+            "count": 1
+          },
+          {
+            "months": 15,
+            "count": 1
+          },
+          {
+            "months": 20,
+            "count": 1
+          },
+          {
+            "months": 25,
+            "count": 1
+          },
+          {
+            "months": 31,
+            "count": 1
+          },
+          {
+            "months": 35,
+            "count": 1
+          }
+        ]
+      },
+      {
+        "key": "mstreak",
+        "label": "Sustained $10k/month streak",
+        "n": 23,
+        "median": 8,
+        "mean": 9.5,
+        "min": 3,
+        "max": 29,
+        "histogram": [
+          {
+            "months": 3,
+            "count": 11
+          },
+          {
+            "months": 8,
+            "count": 3
+          },
+          {
+            "months": 12,
+            "count": 1
+          },
+          {
+            "months": 13,
+            "count": 1
+          },
+          {
+            "months": 14,
+            "count": 2
+          },
+          {
+            "months": 15,
+            "count": 1
+          },
+          {
+            "months": 16,
+            "count": 1
+          },
+          {
+            "months": 23,
+            "count": 1
+          },
+          {
+            "months": 26,
+            "count": 1
+          },
+          {
+            "months": 29,
+            "count": 1
+          }
+        ]
+      }
+    ]
+  },
+  "rampByClass": {
+    "classes": [
+      "Green",
+      "Silver",
+      "Gold"
+    ],
+    "classifiedN": 18,
+    "cohortN": 73,
+    "rows": [
+      {
+        "key": "m50k",
+        "label": "$50k cumulative",
+        "cells": [
+          {
+            "class": "Green",
+            "median": 7,
+            "n": 7
+          },
+          {
+            "class": "Silver",
+            "median": 8.5,
+            "n": 2
+          },
+          {
+            "class": "Gold",
+            "median": 8,
+            "n": 9
+          }
+        ]
+      },
+      {
+        "key": "m100k",
+        "label": "$100k cumulative",
+        "cells": [
+          {
+            "class": "Green",
+            "median": 10.5,
+            "n": 6
+          },
+          {
+            "class": "Silver",
+            "median": 8,
+            "n": 1
+          },
+          {
+            "class": "Gold",
+            "median": 11,
+            "n": 7
+          }
+        ]
+      },
+      {
+        "key": "mstreak",
+        "label": "Sustained $10k/month streak",
+        "cells": [
+          {
+            "class": "Green",
+            "median": 10,
+            "n": 5
+          },
+          {
+            "class": "Silver",
+            "median": 9,
+            "n": 2
+          },
+          {
+            "class": "Gold",
+            "median": 9.5,
+            "n": 8
+          }
+        ]
+      },
+      {
+        "key": "mprofit",
+        "label": "Consistent profitability",
+        "cells": [
+          {
+            "class": "Green",
+            "median": 9,
+            "n": 4
+          },
+          {
+            "class": "Silver",
+            "median": 8,
+            "n": 1
+          },
+          {
+            "class": "Gold",
+            "median": 11,
+            "n": 7
+          }
+        ]
+      }
+    ]
+  },
+  "monthly": [
+    {
+      "month": "2020-01",
+      "revenue": 1709337,
+      "activeSellers": 123,
+      "orders": 664,
+      "clients": 401,
+      "turn": 0.0557,
+      "calls": null,
+      "meetings": null,
+      "opportunities": null
+    },
+    {
+      "month": "2020-02",
+      "revenue": 1810853,
+      "activeSellers": 124,
+      "orders": 384,
+      "clients": 221,
+      "turn": 0.0751,
+      "calls": null,
+      "meetings": null,
+      "opportunities": null
+    },
+    {
+      "month": "2020-03",
+      "revenue": 2046661,
+      "activeSellers": 127,
+      "orders": 471,
+      "clients": 320,
+      "turn": 0.0462,
+      "calls": null,
+      "meetings": null,
+      "opportunities": null
+    },
+    {
+      "month": "2020-04",
+      "revenue": 1172802,
+      "activeSellers": 128,
+      "orders": 312,
+      "clients": 219,
+      "turn": 0.0512,
+      "calls": null,
+      "meetings": null,
+      "opportunities": null
+    },
+    {
+      "month": "2020-05",
+      "revenue": 1201900,
+      "activeSellers": 128,
+      "orders": 321,
+      "clients": 182,
+      "turn": 0.0784,
+      "calls": null,
+      "meetings": null,
+      "opportunities": null
+    },
+    {
+      "month": "2020-06",
+      "revenue": 1228548,
+      "activeSellers": 132,
+      "orders": 418,
+      "clients": 304,
+      "turn": 0.0698,
+      "calls": null,
+      "meetings": null,
+      "opportunities": null
+    },
+    {
+      "month": "2020-07",
+      "revenue": 2165969,
+      "activeSellers": 132,
+      "orders": 724,
+      "clients": 406,
+      "turn": 0.0407,
+      "calls": null,
+      "meetings": null,
+      "opportunities": null
+    },
+    {
+      "month": "2020-08",
+      "revenue": 2200144,
+      "activeSellers": 132,
+      "orders": 554,
+      "clients": 337,
+      "turn": 0.0728,
+      "calls": null,
+      "meetings": null,
+      "opportunities": null
+    },
+    {
+      "month": "2020-09",
+      "revenue": 2201522,
+      "activeSellers": 134,
+      "orders": 880,
+      "clients": 489,
+      "turn": 0.0794,
+      "calls": null,
+      "meetings": null,
+      "opportunities": null
+    },
+    {
+      "month": "2020-10",
+      "revenue": 2552204,
+      "activeSellers": 134,
+      "orders": 870,
+      "clients": 491,
+      "turn": 0.063,
+      "calls": null,
+      "meetings": null,
+      "opportunities": null
+    },
+    {
+      "month": "2020-11",
+      "revenue": 2597243,
+      "activeSellers": 134,
+      "orders": 758,
+      "clients": 526,
+      "turn": 0.0563,
+      "calls": null,
+      "meetings": null,
+      "opportunities": null
+    },
+    {
+      "month": "2020-12",
+      "revenue": 2923585,
+      "activeSellers": 135,
+      "orders": 911,
+      "clients": 667,
+      "turn": 0.0446,
+      "calls": null,
+      "meetings": null,
+      "opportunities": null
+    },
+    {
+      "month": "2021-01",
+      "revenue": 2023534,
+      "activeSellers": 136,
+      "orders": 509,
+      "clients": 374,
+      "turn": 0.0528,
+      "calls": null,
+      "meetings": null,
+      "opportunities": null
+    },
+    {
+      "month": "2021-02",
+      "revenue": 2156101,
+      "activeSellers": 138,
+      "orders": 538,
+      "clients": 358,
+      "turn": 0.0605,
+      "calls": null,
+      "meetings": null,
+      "opportunities": null
+    },
+    {
+      "month": "2021-03",
+      "revenue": 2423818,
+      "activeSellers": 139,
+      "orders": 719,
+      "clients": 466,
+      "turn": 0.1002,
+      "calls": null,
+      "meetings": null,
+      "opportunities": null
+    },
+    {
+      "month": "2021-04",
+      "revenue": 2465764,
+      "activeSellers": 141,
+      "orders": 892,
+      "clients": 566,
+      "turn": 0.0488,
+      "calls": null,
+      "meetings": null,
+      "opportunities": null
+    },
+    {
+      "month": "2021-05",
+      "revenue": 2498576,
+      "activeSellers": 141,
+      "orders": 699,
+      "clients": 512,
+      "turn": 0.0723,
+      "calls": null,
+      "meetings": null,
+      "opportunities": null
+    },
+    {
+      "month": "2021-06",
+      "revenue": 2499423,
+      "activeSellers": 143,
+      "orders": 568,
+      "clients": 377,
+      "turn": 0.0532,
+      "calls": null,
+      "meetings": null,
+      "opportunities": null
+    },
+    {
+      "month": "2021-07",
+      "revenue": 2549656,
+      "activeSellers": 146,
+      "orders": 555,
+      "clients": 354,
+      "turn": 0.0751,
+      "calls": null,
+      "meetings": null,
+      "opportunities": null
+    },
+    {
+      "month": "2021-08",
+      "revenue": 2543945,
+      "activeSellers": 150,
+      "orders": 752,
+      "clients": 533,
+      "turn": 0.0388,
+      "calls": null,
+      "meetings": null,
+      "opportunities": null
+    },
+    {
+      "month": "2021-09",
+      "revenue": 2580159,
+      "activeSellers": 150,
+      "orders": 612,
+      "clients": 460,
+      "turn": 0.036,
+      "calls": null,
+      "meetings": null,
+      "opportunities": null
+    },
+    {
+      "month": "2021-10",
+      "revenue": 2974916,
+      "activeSellers": 151,
+      "orders": 666,
+      "clients": 451,
+      "turn": 0.0321,
+      "calls": null,
+      "meetings": null,
+      "opportunities": null
+    },
+    {
+      "month": "2021-11",
+      "revenue": 3022755,
+      "activeSellers": 153,
+      "orders": 769,
+      "clients": 557,
+      "turn": 0.0376,
+      "calls": null,
+      "meetings": null,
+      "opportunities": null
+    },
+    {
+      "month": "2021-12",
+      "revenue": 3450918,
+      "activeSellers": 156,
+      "orders": 757,
+      "clients": 606,
+      "turn": 0.0407,
+      "calls": null,
+      "meetings": null,
+      "opportunities": null
+    },
+    {
+      "month": "2022-01",
+      "revenue": 2296936,
+      "activeSellers": 159,
+      "orders": 766,
+      "clients": 490,
+      "turn": 0.0439,
+      "calls": null,
+      "meetings": null,
+      "opportunities": null
+    },
+    {
+      "month": "2022-02",
+      "revenue": 2445328,
+      "activeSellers": 160,
+      "orders": 975,
+      "clients": 616,
+      "turn": 0.044,
+      "calls": null,
+      "meetings": null,
+      "opportunities": null
+    },
+    {
+      "month": "2022-03",
+      "revenue": 2792397,
+      "activeSellers": 163,
+      "orders": 757,
+      "clients": 506,
+      "turn": 0.0561,
+      "calls": null,
+      "meetings": null,
+      "opportunities": null
+    },
+    {
+      "month": "2022-04",
+      "revenue": 2896239,
+      "activeSellers": 163,
+      "orders": 827,
+      "clients": 607,
+      "turn": 0.041,
+      "calls": null,
+      "meetings": null,
+      "opportunities": null
+    },
+    {
+      "month": "2022-05",
+      "revenue": 2942520,
+      "activeSellers": 163,
+      "orders": 752,
+      "clients": 475,
+      "turn": 0.0339,
+      "calls": null,
+      "meetings": null,
+      "opportunities": null
+    },
+    {
+      "month": "2022-06",
+      "revenue": 2913786,
+      "activeSellers": 163,
+      "orders": 1012,
+      "clients": 727,
+      "turn": 0.0686,
+      "calls": null,
+      "meetings": null,
+      "opportunities": null
+    },
+    {
+      "month": "2022-07",
+      "revenue": 2896283,
+      "activeSellers": 164,
+      "orders": 702,
+      "clients": 538,
+      "turn": 0.0349,
+      "calls": null,
+      "meetings": null,
+      "opportunities": null
+    },
+    {
+      "month": "2022-08",
+      "revenue": 2876733,
+      "activeSellers": 167,
+      "orders": 711,
+      "clients": 500,
+      "turn": 0.1002,
+      "calls": null,
+      "meetings": null,
+      "opportunities": null
+    },
+    {
+      "month": "2022-09",
+      "revenue": 2915201,
+      "activeSellers": 169,
+      "orders": 643,
+      "clients": 424,
+      "turn": 0.0775,
+      "calls": null,
+      "meetings": null,
+      "opportunities": null
+    },
+    {
+      "month": "2022-10",
+      "revenue": 3334101,
+      "activeSellers": 170,
+      "orders": 1046,
+      "clients": 746,
+      "turn": 0.0563,
+      "calls": null,
+      "meetings": null,
+      "opportunities": null
+    },
+    {
+      "month": "2022-11",
+      "revenue": 3309435,
+      "activeSellers": 171,
+      "orders": 726,
+      "clients": 573,
+      "turn": 0.0321,
+      "calls": null,
+      "meetings": null,
+      "opportunities": null
+    },
+    {
+      "month": "2022-12",
+      "revenue": 3757837,
+      "activeSellers": 171,
+      "orders": 856,
+      "clients": 605,
+      "turn": 0.0544,
+      "calls": null,
+      "meetings": null,
+      "opportunities": null
+    },
+    {
+      "month": "2023-01",
+      "revenue": 2468183,
+      "activeSellers": 172,
+      "orders": 670,
+      "clients": 417,
+      "turn": 0.0455,
+      "calls": null,
+      "meetings": null,
+      "opportunities": null
+    },
+    {
+      "month": "2023-02",
+      "revenue": 2606751,
+      "activeSellers": 173,
+      "orders": 621,
+      "clients": 494,
+      "turn": 0.0383,
+      "calls": null,
+      "meetings": null,
+      "opportunities": null
+    },
+    {
+      "month": "2023-03",
+      "revenue": 2882656,
+      "activeSellers": 173,
+      "orders": 607,
+      "clients": 428,
+      "turn": 0.051,
+      "calls": null,
+      "meetings": null,
+      "opportunities": null
+    },
+    {
+      "month": "2023-04",
+      "revenue": 2875107,
+      "activeSellers": 174,
+      "orders": 897,
+      "clients": 581,
+      "turn": 0.0643,
+      "calls": null,
+      "meetings": null,
+      "opportunities": null
+    },
+    {
+      "month": "2023-05",
+      "revenue": 2902921,
+      "activeSellers": 177,
+      "orders": 859,
+      "clients": 523,
+      "turn": 0.0559,
+      "calls": null,
+      "meetings": null,
+      "opportunities": null
+    },
+    {
+      "month": "2023-06",
+      "revenue": 2904944,
+      "activeSellers": 179,
+      "orders": 630,
+      "clients": 372,
+      "turn": 0.0658,
+      "calls": null,
+      "meetings": null,
+      "opportunities": null
+    },
+    {
+      "month": "2023-07",
+      "revenue": 2906470,
+      "activeSellers": 180,
+      "orders": 1055,
+      "clients": 717,
+      "turn": 0.0579,
+      "calls": null,
+      "meetings": null,
+      "opportunities": null
+    },
+    {
+      "month": "2023-08",
+      "revenue": 2898426,
+      "activeSellers": 180,
+      "orders": 604,
+      "clients": 410,
+      "turn": 0.059,
+      "calls": null,
+      "meetings": null,
+      "opportunities": null
+    },
+    {
+      "month": "2023-09",
+      "revenue": 2934877,
+      "activeSellers": 180,
+      "orders": 592,
+      "clients": 416,
+      "turn": 0.0354,
+      "calls": null,
+      "meetings": null,
+      "opportunities": null
+    },
+    {
+      "month": "2023-10",
+      "revenue": 3375064,
+      "activeSellers": 181,
+      "orders": 863,
+      "clients": 531,
+      "turn": 0.0502,
+      "calls": null,
+      "meetings": null,
+      "opportunities": null
+    },
+    {
+      "month": "2023-11",
+      "revenue": 3376165,
+      "activeSellers": 183,
+      "orders": 779,
+      "clients": 449,
+      "turn": 0.062,
+      "calls": null,
+      "meetings": null,
+      "opportunities": null
+    },
+    {
+      "month": "2023-12",
+      "revenue": 3890036,
+      "activeSellers": 185,
+      "orders": 1363,
+      "clients": 956,
+      "turn": 0.0797,
+      "calls": null,
+      "meetings": null,
+      "opportunities": null
+    },
+    {
+      "month": "2024-01",
+      "revenue": 2564563,
+      "activeSellers": 186,
+      "orders": 711,
+      "clients": 438,
+      "turn": 0.0735,
+      "calls": null,
+      "meetings": null,
+      "opportunities": null
+    },
+    {
+      "month": "2024-02",
+      "revenue": 2730511,
+      "activeSellers": 188,
+      "orders": 671,
+      "clients": 481,
+      "turn": 0.08,
+      "calls": null,
+      "meetings": null,
+      "opportunities": null
+    },
+    {
+      "month": "2024-03",
+      "revenue": 3004689,
+      "activeSellers": 190,
+      "orders": 1037,
+      "clients": 637,
+      "turn": 0.0773,
+      "calls": null,
+      "meetings": null,
+      "opportunities": null
+    },
+    {
+      "month": "2024-04",
+      "revenue": 3038204,
+      "activeSellers": 190,
+      "orders": 717,
+      "clients": 534,
+      "turn": 0.054,
+      "calls": null,
+      "meetings": null,
+      "opportunities": null
+    },
+    {
+      "month": "2024-05",
+      "revenue": 3032179,
+      "activeSellers": 192,
+      "orders": 664,
+      "clients": 436,
+      "turn": 0.0654,
+      "calls": null,
+      "meetings": null,
+      "opportunities": null
+    },
+    {
+      "month": "2024-06",
+      "revenue": 3062278,
+      "activeSellers": 193,
+      "orders": 825,
+      "clients": 461,
+      "turn": 0.0521,
+      "calls": null,
+      "meetings": null,
+      "opportunities": null
+    },
+    {
+      "month": "2024-07",
+      "revenue": 3058688,
+      "activeSellers": 193,
+      "orders": 1174,
+      "clients": 924,
+      "turn": 0.0345,
+      "calls": null,
+      "meetings": null,
+      "opportunities": null
+    },
+    {
+      "month": "2024-08",
+      "revenue": 3075167,
+      "activeSellers": 193,
+      "orders": 745,
+      "clients": 480,
+      "turn": 0.0665,
+      "calls": null,
+      "meetings": null,
+      "opportunities": null
+    },
+    {
+      "month": "2024-09",
+      "revenue": 3082025,
+      "activeSellers": 193,
+      "orders": 832,
+      "clients": 626,
+      "turn": 0.0704,
+      "calls": null,
+      "meetings": null,
+      "opportunities": null
+    },
+    {
+      "month": "2024-10",
+      "revenue": 3574026,
+      "activeSellers": 193,
+      "orders": 1321,
+      "clients": 771,
+      "turn": 0.0709,
+      "calls": 6553,
+      "meetings": null,
+      "opportunities": null
+    },
+    {
+      "month": "2024-11",
+      "revenue": 3560452,
+      "activeSellers": 193,
+      "orders": 896,
+      "clients": 651,
+      "turn": 0.0635,
+      "calls": 7838,
+      "meetings": null,
+      "opportunities": null
+    },
+    {
+      "month": "2024-12",
+      "revenue": 4035928,
+      "activeSellers": 193,
+      "orders": 1093,
+      "clients": 633,
+      "turn": 0.059,
+      "calls": 4990,
+      "meetings": 518,
+      "opportunities": null
+    },
+    {
+      "month": "2025-01",
+      "revenue": 2641046,
+      "activeSellers": 193,
+      "orders": 941,
+      "clients": 669,
+      "turn": 0.0571,
+      "calls": 5264,
+      "meetings": 516,
+      "opportunities": 559
+    },
+    {
+      "month": "2025-02",
+      "revenue": 2815639,
+      "activeSellers": 193,
+      "orders": 598,
+      "clients": 456,
+      "turn": 0.0333,
+      "calls": 5617,
+      "meetings": 587,
+      "opportunities": 610
+    },
+    {
+      "month": "2025-03",
+      "revenue": 3123191,
+      "activeSellers": 193,
+      "orders": 751,
+      "clients": 509,
+      "turn": 0.0405,
+      "calls": 5849,
+      "meetings": 622,
+      "opportunities": 641
+    },
+    {
+      "month": "2025-04",
+      "revenue": 3133374,
+      "activeSellers": 193,
+      "orders": 1089,
+      "clients": 784,
+      "turn": 0.061,
+      "calls": 5630,
+      "meetings": 616,
+      "opportunities": 679
+    },
+    {
+      "month": "2025-05",
+      "revenue": 3137214,
+      "activeSellers": 193,
+      "orders": 1106,
+      "clients": 639,
+      "turn": 0.0597,
+      "calls": 5940,
+      "meetings": 625,
+      "opportunities": 685
+    },
+    {
+      "month": "2025-06",
+      "revenue": 3155265,
+      "activeSellers": 193,
+      "orders": 1139,
+      "clients": 895,
+      "turn": 0.0418,
+      "calls": 5921,
+      "meetings": 608,
+      "opportunities": 621
+    },
+    {
+      "month": "2025-07",
+      "revenue": 3133745,
+      "activeSellers": 193,
+      "orders": 838,
+      "clients": 623,
+      "turn": 0.0414,
+      "calls": 5970,
+      "meetings": 606,
+      "opportunities": 623
+    },
+    {
+      "month": "2025-08",
+      "revenue": 3181817,
+      "activeSellers": 193,
+      "orders": 697,
+      "clients": 405,
+      "turn": 0.0417,
+      "calls": 5890,
+      "meetings": 591,
+      "opportunities": 669
+    },
+    {
+      "month": "2025-09",
+      "revenue": 3180772,
+      "activeSellers": 193,
+      "orders": 923,
+      "clients": 573,
+      "turn": 0.0788,
+      "calls": 6530,
+      "meetings": 699,
+      "opportunities": 769
+    },
+    {
+      "month": "2025-10",
+      "revenue": 3647440,
+      "activeSellers": 193,
+      "orders": 1063,
+      "clients": 760,
+      "turn": 0.0771,
+      "calls": 6809,
+      "meetings": 720,
+      "opportunities": 730
+    },
+    {
+      "month": "2025-11",
+      "revenue": 3647676,
+      "activeSellers": 193,
+      "orders": 1300,
+      "clients": 732,
+      "turn": 0.0592,
+      "calls": 7864,
+      "meetings": 787,
+      "opportunities": 837
+    },
+    {
+      "month": "2025-12",
+      "revenue": 4109184,
+      "activeSellers": 193,
+      "orders": 1251,
+      "clients": 863,
+      "turn": 0.0687,
+      "calls": 4779,
+      "meetings": 514,
+      "opportunities": 565
+    },
+    {
+      "month": "2026-01",
+      "revenue": 2700503,
+      "activeSellers": 193,
+      "orders": 591,
+      "clients": 411,
+      "turn": 0.0535,
+      "calls": 5182,
+      "meetings": 584,
+      "opportunities": 555
+    },
+    {
+      "month": "2026-02",
+      "revenue": 2841162,
+      "activeSellers": 193,
+      "orders": 637,
+      "clients": 395,
+      "turn": 0.052,
+      "calls": 6143,
+      "meetings": 593,
+      "opportunities": 661
+    },
+    {
+      "month": "2026-03",
+      "revenue": 3163370,
+      "activeSellers": 193,
+      "orders": 1214,
+      "clients": 818,
+      "turn": 0.054,
+      "calls": 6292,
+      "meetings": 645,
+      "opportunities": 675
+    },
+    {
+      "month": "2026-04",
+      "revenue": 3200970,
+      "activeSellers": 193,
+      "orders": 1091,
+      "clients": 688,
+      "turn": 0.0673,
+      "calls": 5585,
+      "meetings": 580,
+      "opportunities": 704
+    },
+    {
+      "month": "2026-05",
+      "revenue": 3163096,
+      "activeSellers": 193,
+      "orders": 982,
+      "clients": 709,
+      "turn": 0.0382,
+      "calls": 6282,
+      "meetings": 582,
+      "opportunities": null
+    },
+    {
+      "month": "2026-06",
+      "revenue": 3173084,
+      "activeSellers": 193,
+      "orders": 639,
+      "clients": 503,
+      "turn": 0.0735,
+      "calls": null,
+      "meetings": 725,
+      "opportunities": null
+    }
+  ]
+}

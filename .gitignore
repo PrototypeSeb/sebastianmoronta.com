@@ -1,0 +1,39 @@
+# build output
+dist/
+# generated types
+.astro/
+
+# dependencies
+node_modules/
+
+# logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# environment variables
+.env
+.env.*
+!.env.example
+
+# local Cloudflare Worker state
+.wrangler/
+
+# OS noise
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# editor & local AI harness
+.idea/
+.claude/
+*.swp
+
+# raw synthetic panel rows (generate-synthetic-panel.mjs output) — ~145k rows,
+# never committed; only the aggregated src/data/dashboard.json ships. Phase 3
+# data spec §4.
+.data/
+
+# Build-time fontconfig cache for scripts/generate-og-image.mjs.
+.fontcache/

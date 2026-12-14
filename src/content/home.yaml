@@ -1,0 +1,93 @@
+# Home page singleton content.
+
+heroTitle: "Sebastian Moronta"
+heroSubtitleLines:
+  - "Revenue Operations, Data Analysis, & Enablement"
+  - "Based in Charlotte, NC"
+
+portraitSrc: /portrait.jpg
+
+biography: >-
+  Hi! I love building systems that scale teams, driving marketing, revenue, and leadership success.
+
+locationLabel: "Charlotte, NC"
+
+highlights:
+  - "Public Speaking"
+  - "Executive Communication"
+  - "Applied AI"
+
+heroFlank: stats-split
+
+stats:
+  - value: "$4.6M"
+    label: "Annual channel revenue"
+    ledgerRow: "A9"
+    flank: true
+  - value: "6"
+    label: "C-suite business reviews"
+    ledgerRow: "I2, S3, F12"
+    flank: true
+  - value: "3"
+    label: "Production BI dashboards"
+    ledgerRow: "R5, J2, H3"
+    flank: true
+
+advantages:
+  - title: "CRM & Pipeline"
+    tag: "Salesforce, HubSpot"
+    icon: salesforce
+  - title: "Data Analysis"
+    tag: "Looker Studio, Data Modeling, Sheets/Excel, C-Suite Review"
+    icon: looker
+  - title: "Applied AI"
+    tag: "Claude, Gemini, Multi-Agent Workflows, Automation"
+    icon: ai
+  - title: "Digital Marketing"
+    tag: "SEO, GTM, Pardot, Programmatic"
+    icon: marketing
+  - title: "Communication"
+    tag: "Sales, Storytelling, Energy"
+    icon: communication
+  - title: "Public Speaking"
+    tag: "Business Reviews, Pitching, Training"
+    icon: speaking
+  - title: "Leadership"
+    tag: "Multi-Division, Business Reviews, Channel Growth"
+    icon: leadership
+  - title: "Sales Enablement"
+    tag: "Onboarding, LMS Administration, AI"
+    icon: enablement
+
+timeline:
+  - year: "2015 – 2021"
+    entries:
+      - title: "M.C.M.M., Communications & Media Management"
+        org: "Colorado State University"
+      - title: "B.S., Business Management & Organizational Leadership"
+        org: "University of Massachusetts Dartmouth"
+      - title: "Assistant Editor-in-Chief"
+        org: "The Torch, UMass Dartmouth"
+      - title: "Social Media Marketing Manager"
+        org: "Love Certified Child Care"
+  - year: "2021 – 2026"
+    entries:
+      - title: "Revenue Growth & Sales Development Director"
+        org: "V Digital Services / Voice Media Group"
+      - title: "Partner Channel Manager"
+        org: "V Digital Services / Voice Media Group"
+      - title: "Partner Channel Coordinator"
+        org: "V Digital Services / Voice Media Group"
+
+testimonials:
+  - quote: "Sebastian consistently demonstrated the kind of initiative, professionalism, and strategic thinking that makes him a genuine asset to any organization he joins."
+    author: "Stuart Folb"
+    role: "CRO"
+    org: "Voice Media Group"
+  - quote: "Sebastian has an incredible talent for taking complex ideas and making them easy to understand and actionable. He's a phenomenal trainer, a thoughtful strategist, and one of the most organized people I've had the pleasure of working with."
+    author: "Andrew Meister"
+    role: "VP of Sales"
+    org: "Voice Media Group"
+  - quote: "Professional, motivated, creative, task and results oriented... resourceful, conscientious, and well worth our investment."
+    author: "Founder"
+    org: "Love Certified Child Care"

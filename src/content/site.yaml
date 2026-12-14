@@ -1,0 +1,12 @@
+nav:
+  - label: Work
+    href: /work
+  - label: About
+    href: /about
+  - label: Contact
+    href: /contact
+footerNote: Sebastian Moronta
+contactEmail: me@sebastianmoronta.com
+linkedInUrl: https://linkedin.com/in/sebastian-moronta
+resumeFile: /resume.pdf
+metaDescriptionDefault: Sebastian Moronta · Revenue operations across five years at Voice Media Group. Channel growth, data systems, and enablement backed by evidence.

@@ -1,0 +1,51 @@
+{/*
+  Right-edge scroll-progress rail (PRD §1 moonex grammar). A track the
+  full viewport height, and a forest-green fill grown from the top as the
+  page scrolls. The only client script on marketing pages — a few lines,
+  no framework, respects prefers-reduced-motion via --dur-fast already
+  being zeroed in tokens.css.
+*/}
+<div class="scroll-rail" aria-hidden="true">
+  <div class="scroll-rail-fill" id="scroll-rail-fill"></div>
+</div>
+
+<style>
+  .scroll-rail {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: var(--rail-w);
+    height: 100dvh;
+    background: var(--rule);
+    z-index: 40;
+  }
+
+  .scroll-rail-fill {
+    width: 100%;
+    height: 0%;
+    background: var(--forest);
+    transition: height var(--dur-fast) var(--ease);
+  }
+
+  @media (max-width: 720px) {
+    .scroll-rail {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  const fill = document.getElementById('scroll-rail-fill');
+
+  function updateRail() {
+    if (!fill) return;
+    const doc = document.documentElement;
+    const scrollable = doc.scrollHeight - doc.clientHeight;
+    const progress = scrollable > 0 ? (doc.scrollTop / scrollable) * 100 : 0;
+    fill.style.height = `${Math.min(100, Math.max(0, progress))}%`;
+  }
+
+  document.addEventListener('scroll', updateRail, { passive: true });
+  window.addEventListener('resize', updateRail);
+  updateRail();
+</script>

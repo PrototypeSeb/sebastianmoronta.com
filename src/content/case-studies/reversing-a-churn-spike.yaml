@@ -1,0 +1,164 @@
+# CS-02. Ledger rows C1-C12, plus Gap-List 2.1 for everything the decks do not
+# record. PRD §5: "the method is the case study" - the three named tactics are
+# in the archive, the triangulation that produced them is not, and the second
+# is the transferable thing.
+#
+# displayTitle is 23 characters, longest word 9 ("Reversing"). Rule 4 satisfied.
+# Both title fields take the same string, same as CS-04: the project has called
+# this piece "reversing the churn spike" throughout and an invented title would
+# buy nothing here.
+#
+# FOURTH BEAT KEPT, deliberately, and this is the piece PRD §5's restated rule
+# was written for. CS-01 and CS-04 both dropped the reflection because neither
+# had evidence behind it. C11 and C12 are evidence: Sebastian's own assessment
+# of which of his three tactics was theatre and what it cost the people he
+# pulled into it.
+title: Reversing a churn spike
+displayTitle: Reversing a churn spike
+kind: case-study
+category: work
+labelLine: VOICE MEDIA GROUP · 2023–2024
+dek: 'Monthly order turn hit 10%, and the fix turned out not to be better service - it was a defined way for a message to cross four sets of hands.'
+intro: ''
+order: 2
+published: true
+metaDescription: How a 10% churn spike turned out to be a communication-chain problem, and the interview-against-activity-data method that found it.
+# RULE 7(c) IS WHY THERE ARE NO PERCENTAGES HERE, and it is worth stating
+# because a churn case study whose rail carries no churn rate looks like an
+# oversight. Anton's `%` is 1057 units against 494 for a digit and reads as a
+# number wearing a hat at display size, so percentages live in prose, in
+# Literata. The dek carries 10% in its first six words. The rail carries the
+# two numbers the piece actually turns on, both of which are method rather
+# than outcome, and both of which Anton sets at identical width.
+#
+# CAMPAIGN COUNTS DELIBERATELY ABSENT. Two different pairs exist in the corpus
+# for the same fact - ledger B1/B2 say 119 (Dec 2021) -> 410 (Mar 2026) from
+# the workbook, Resume-Master.csv says 125 -> 333, and the home rail and the
+# resume both use the second. Introducing either here would put a third
+# framing of the same growth on the site without resolving which is right.
+# The doubling this piece needs for R2 is stated in prose in beat 4, where it
+# does not have to commit to endpoints.
+#
+# [REV8, 2026-09-11] B2's start was corrected from "112 (Jan 2022)" to "119
+# (Dec 2021)": 112 sits in the workbook's "2021 Total" column and the Jan 2022
+# cell is empty, so the old pair cited a year-total as if it were a month. The
+# decision to publish no endpoints in this piece is unchanged and still right.
+stats:
+  - value: '4'
+    label: layers a message crossed before it reached the customer
+    ledgerRow: C10
+  - value: '3'
+    label: independent sources the diagnosis was triangulated across
+    ledgerRow: C9
+beats:
+  - heading: The month it broke
+    body: |-
+      In August 2023 monthly order turn hit 10% - one order in ten, gone.
+
+      A retention program started that September, and nobody in the room needed convincing that it
+      mattered - the argument was never about whether to act, only about what was actually wrong. The
+      theories on offer were the usual ones, service quality and account manager workload and price,
+      and each of them had somebody senior behind it.
+
+      Everybody had one.
+    linkOuts: []
+    ledgerRows:
+      - C2
+  - heading: Asking, then checking
+    body: |-
+      I interviewed every account manager on the team, one at a time, asking which accounts they'd
+      lost and why they thought they'd lost them. Then I checked what they told me against what
+      they'd actually done: task completion, comments left on accounts, campaign management activity.
+      All of it was already sitting in systems nobody had read next to an interview.
+
+      The third source was the customers themselves, by way of the cancellation reasons the partner
+      collected from the people who were leaving.
+
+      Any one of those three would have been wrong on its own. An account manager's memory is shaped
+      by the accounts that hurt, and activity data says what happened without ever saying why. A
+      stated cancellation reason is a sentence written by someone who has already decided to go. It's
+      often not the real reason either.
+
+      Put all three beside each other and the disagreements do the work. That's where the finding was.
+    linkOuts: []
+    ledgerRows:
+      - C9
+  - heading: Four layers, no standard
+    body: |-
+      What came back wasn't a service problem, and that was the surprising part: the work was getting
+      done, mostly on time and mostly to standard.
+
+      The problem was the distance a message had to travel. This was a white-label channel, so a
+      seller at the partner talked to the client and the client's expectations reached an account
+      manager on my team. That account manager briefed a fulfilment team who never spoke to anyone
+      outside the building, which is four layers, spanning departments and in some cases separate
+      companies. Nothing governed how a message moved between them: not a document, not a template, no agreed
+      shape for what a handoff had to contain.
+
+      So each layer restated the last one in its own words. By the fourth, the client's actual
+      expectation had been through four translations with nobody checking the result against the
+      original. Nobody was doing their job badly, and a chain with no standard degrades a message by
+      default, which makes this structural rather than personal.
+
+      Structural problems are fixable.
+    linkOuts: []
+    ledgerRows:
+      - C10
+  - heading: What we ran, and what it did
+    body: |-
+      Three things came out of it, and all three were about making a message survive the trip.
+
+      An expiring-campaign report put every renewal date in front of leadership on a fixed schedule.
+      That sounds administrative. What it actually changed was the conversation: account reviews were
+      now structured around a shared list instead of around whoever happened to remember what. That's
+      a different meeting with the same people sitting in it.
+
+      Renewal presentations got built per account, from that account's own performance data rather
+      than pulled from a general deck. There was documented proof that the accounts receiving one
+      retained at a higher rate. The third piece was call support, sitting in on renewal conversations
+      and running role-plays before the hard ones, which gave account managers a rehearsed shape for
+      a conversation they'd otherwise improvise.
+
+      We hit the 4% target in January 2024, hit it again in May, and again in July, with
+      quarter-over-quarter order turn improving underneath the whole time. The book more than doubled across the same
+      stretch, and that's the part that matters. Holding a rate steady is easy when volume is flat.
+    linkOuts: []
+    ledgerRows:
+      - C1
+      - C3
+      - C4
+      - C5
+  - heading: The part I would cut
+    body: |-
+      Underneath the renewal presentations was a library of templates I'd built to produce them:
+      proof-of-performance layouts, report shells, one-pagers, each one sourced from a template
+      marketplace and restyled so an account manager could customize it without design help. I spent
+      weeks on that, and months if you count the upkeep.
+
+      I'd cut all of it today, because a language model assembles that material in minutes now and it
+      was never what made a renewal presentation work. What made it work was the analysis behind it:
+      which numbers this client would care about, and what there was to say about them.
+
+      I spent my time on the container.
+
+      There's a second cost I'd weigh differently, and it came out of other people's time rather than
+      mine. Reviewing accounts with account managers pulled them off live account work, and I ran most of
+      those sessions in a group, on the theory that problems recur and one discussion would arm
+      everyone for the next one. Some of it held up, and some was five people hearing about an account
+      that wasn't theirs, which I'd now run one to one.
+
+      The tracker and the presentations earned their time. The template library didn't.
+    linkOuts: []
+    ledgerRows:
+      - C11
+      - C12
+ledgerNote: |-
+  R2 IS HANDLED BY CONSTRUCTION, NOT BY OMISSION. Raw lost-order counts are omitted by design;
+  beat 4 states the volume doubling in the same breath as the rate, which is the honest framing
+  R2 prescribes.
+
+  "HIT IN JANUARY, MAY AND JULY" IS PRECISE (ledger C1, C5). Beat 4 states the exact months the
+  4% target was hit alongside the quarter-over-quarter improvement trend.
+
+  NO PARTNER OR COLLEAGUE NAMES. Partner is referenced generically ("the partner", "a white-label
+  channel"). Ledger trace: C1-C5, C9-C12.

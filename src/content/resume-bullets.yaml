@@ -1,0 +1,690 @@
+# Approved modular experience bullet library (synced from vault/04-resume-source/Resume-Master.csv).
+# Public-safe: zero partner names, zero colleague names, zero personal PII.
+#
+# Each bullet ID (<order><version>) maps to:
+#   order, version, roleKey (director | channel | coordinator | earlier), company, title, text, notes
+#
+# Guardrails enforced by scripts/generate-resume.mjs:
+#   - Every ID must exist in this file and match its assigned roleKey.
+#   - At most one version of any given order number may be selected per resume.
+#   - "no direct reports" / "zero direct reports" phrasing may appear at most once per resume.
+#   - Known overlap pairs emit a build-time warning.
+
+earlierDates:
+  Staples, Inc: 2013 – 2016
+  Greystone Limited, LLC: Summer 2017
+  The Torch: 2016 – 2019
+  Love Certified Child Care: Jan 2021 – Jun 2021
+  DJ Connection: Oct 2019 – 2022
+overlapWarnings:
+  - groupA:
+      - 16A
+    groupB:
+      - 28A
+    reason: Both cover the 2023-2026 AI positioning arc; use only one unless both are specifically
+      relevant.
+  - groupA:
+      - 21A
+    groupB:
+      - 22A
+    reason: Same underlying Seller Revenue system; pair both only when data architecture and BI are both
+      core to the JD.
+  - groupA:
+      - 25A
+    groupB:
+      - 26A
+    reason: Same Training Agent system; pair both only on Applied AI postings.
+  - groupA:
+      - 7A
+      - 7C
+      - 7D
+      - 7F
+    groupB:
+      - 14A
+      - 14C
+    reason: Both cite the $4.6M annual run rate; avoid pairing unless needed.
+  - groupA:
+      - 8B
+      - 8C
+    groupB:
+      - 14B
+      - 14D
+    reason: Both cite the 4% monthly churn target; avoid pairing unless needed.
+  - groupA:
+      - 36A
+    groupB:
+      - 14A
+      - 14B
+      - 14C
+      - 14D
+    reason: Both describe guiding the matrixed team of 4 to 9 account managers; avoid pairing unless needed.
+  - groupA:
+      - 36A
+    groupB:
+      - 7A
+      - 7B
+      - 7D
+      - 7E
+    reason: Both cite 80 partner markets; verify non-redundant framing if paired.
+bullets:
+  1A:
+    order: 1
+    version: A
+    roleKey: earlier
+    company: Staples, Inc
+    title: Print & Marketing Associate
+    text: Managed high-volume B2B print production and client order specifications in a fast-paced
+      environment; earned Associate of the Month four times.
+    notes: Good choice if short on space.
+  1B:
+    order: 1
+    version: B
+    roleKey: earlier
+    company: Staples, Inc
+    title: Print & Marketing Associate
+    text: Earned Associate of the Month four times by managing high-volume B2B collateral production,
+      consulting with business clients on order specifications, and maintaining accuracy and
+      turnaround standards in a fast-paced environment.
+  1C:
+    order: 1
+    version: C
+    roleKey: earlier
+    company: Staples, Inc
+    title: Print & Marketing Associate
+    text: Produced and formatted B2B marketing and sales collateral (presentations, brochures, print
+      assets) for local business clients, translating client requirements into print-ready
+      deliverables; recognized as Associate of the Month four times.
+  2A:
+    order: 2
+    version: A
+    roleKey: earlier
+    company: Greystone Limited, LLC
+    title: Sales & Marketing Associate
+    text: Expanded regional retail distribution by 25+ new accounts across southern Massachusetts
+      through cold outreach and field demos, while managing a 20-SKU packaging rebrand, social media
+      content, and trade show operations.
+  2B:
+    order: 2
+    version: B
+    roleKey: earlier
+    company: Greystone Limited, LLC
+    title: Sales & Marketing Associate
+    text: Executed a company-wide brand refresh across 20+ product SKUs (packaging, labels, and sales
+      collateral), while managing Facebook content production, web copy, and local event marketing
+      to support regional B2B and B2C growth.
+    notes: Content focus
+  2C:
+    order: 2
+    version: C
+    roleKey: earlier
+    company: Greystone Limited, LLC
+    title: Sales & Marketing Associate
+    text: Drove regional brand awareness and B2B/B2C revenue with multi-channel field GTM; utilized cold
+      calling, in-store sampling, trade show booths, and solo retail pop-up operations to onboard
+      25+ new wholesale accounts.
+    notes: Brand Awareness + Revenue
+  2D:
+    order: 2
+    version: D
+    roleKey: earlier
+    company: Greystone Limited, LLC
+    title: Sales & Marketing Associate
+    text: Closed 25+ new retail accounts through B2B multi-channel field GTM including cold calling,
+      in-store sampling, trade show booths, and solo retail pop-up operations.
+    notes: Sales focus
+  3A:
+    order: 3
+    version: A
+    roleKey: earlier
+    company: The Torch
+    title: Assistant Editor-In-Chief
+    text: Promoted twice in three years to Assistant Editor in Chief for a 30+ person student newspaper,
+      owning all WordPress and digital operations; built a backend publishing template that enabled
+      100% weekly online coverage and grew web traffic 14% YoY through campus digital distribution
+      campaigns.
+  3B:
+    order: 3
+    version: B
+    roleKey: earlier
+    company: The Torch
+    title: Assistant Editor-In-Chief
+    text: Grew digital readership 14% YoY for a student newspaper by launching a campus-wide QR code
+      distribution campaign in areas print copies did not reach, while managing weekly WordPress
+      publishing and social promotion.
+  3C:
+    order: 3
+    version: C
+    roleKey: earlier
+    company: The Torch
+    title: Assistant Editor-In-Chief
+    text: Earned two promotions in three years from weekly reporter to Assistant Editor in Chief,
+      co-leading a 30+ person newsroom, running weekly staff meetings, and managing all digital
+      publishing and social media channels.
+  4A:
+    order: 4
+    version: A
+    roleKey: earlier
+    company: Love Certified Child Care
+    title: Social Media Marketing Manager
+    text: Managed social media and WordPress SEO for a local childcare agency, creating targeted content
+      for both parents and caregivers while updating site structure, metadata, and schema;
+      increased overall social interactions by 26% over six months.
+    notes: Aligned childcare agency target
+  4B:
+    order: 4
+    version: B
+    roleKey: earlier
+    company: Love Certified Child Care
+    title: Social Media Marketing Manager
+    text: Aligned website copy, blog content, and social media messaging for a local service business to
+      improve organic discovery, managing WordPress, Google Analytics, and Search Console and
+      driving a 26% increase in social interactions.
+  4C:
+    order: 4
+    version: C
+    roleKey: earlier
+    company: Love Certified Child Care
+    title: Social Media Marketing Manager
+    text: Ran organic social and blog channels for a local service business to support both customer
+      acquisition and contractor recruiting, tailoring messaging to each group and lifting overall
+      interactions by 26% in six months.
+  4D:
+    order: 4
+    version: D
+    roleKey: earlier
+    company: Love Certified Child Care
+    title: Social Media Marketing Manager
+    text: Updated WordPress site structure, metadata, and schema markup to improve technical SEO, while
+      managing Google Analytics, Search Console, and targeted blog content for a local service
+      business.
+    notes: Technical SEO focus
+  4E:
+    order: 4
+    version: E
+    roleKey: earlier
+    company: Love Certified Child Care
+    title: Social Media Marketing Manager
+    text: Managed social media and WordPress SEO for a childcare agency targeting both parents and
+      caregivers, producing a weekly video series and blog content while updating site structure and
+      schema; increased overall social interactions by 26% over six months.
+    notes: Childcare business target
+  4F:
+    order: 4
+    version: F
+    roleKey: earlier
+    company: Love Certified Child Care
+    title: Social Media Marketing Manager
+    text: Built a repeatable weekly content workflow turning raw founder recordings into edited video
+      episodes, thumbnails, and social assets using Adobe Premiere Pro, Photoshop, Illustrator, and
+      Canva, driving a 26% lift in social interactions.
+    notes: Video, storytelling, or content focus
+  5A:
+    order: 5
+    version: A
+    roleKey: earlier
+    company: DJ Connection
+    title: Event Host
+    text: "Hosted and emceed 120+ weddings in 18 months, keeping large crowds engaged through live
+      announcements, games, and music mixing; ranked in the top 10 of 150+ DJs across 13 cities for
+      8+ months, including 6 straight weeks at #1 based on client reviews."
+  5B:
+    order: 5
+    version: B
+    roleKey: earlier
+    company: DJ Connection
+    title: Event Host
+    text: "Ran live event timelines and technical AV setups (sound, lighting, and microphones) for 120+
+      weddings in 18 months, coordinating schedules with venue staff, planners, and caterers; held
+      the #1 spot out of 150+ DJs across 13 cities for 6 straight weeks based on customer reviews."
+  5C:
+    order: 5
+    version: C
+    roleKey: earlier
+    company: DJ Connection
+    title: Event Host
+    text: "Acted as the primary guest-facing host for 120+ weddings in 18 months, handling last-minute
+      requests, tough guests, and live interruptions with composure; ranked in the top 10 of 150+
+      DJs across 13 cities for over 8 months, including 6 straight weeks at #1."
+  6A:
+    order: 6
+    version: A
+    roleKey: coordinator
+    company: V Digital Services / Voice Media Group
+    title: Partner Channel Coordinator
+    text: Secured new Device ID clients across over 50% of cohort sales teams within 60 days by building
+      a partner-branded training curriculum across seven digital products and supporting 200+
+      reseller reps through ~100 client pitch calls.
+  6B:
+    order: 6
+    version: B
+    roleKey: coordinator
+    company: V Digital Services / Voice Media Group
+    title: Partner Channel Coordinator
+    text: Cut manual collateral rework across 30-35 partner sales teams by building a white-label
+      enablement library across seven digital products. Owned end-to-end Salesforce pipeline
+      operations across ~90 accounts and 200+ reps; earned a promotion to Partner Channel Manager in
+      seven months.
+  6C:
+    order: 6
+    version: C
+    roleKey: coordinator
+    company: V Digital Services / Voice Media Group
+    title: Partner Channel Coordinator
+    text: Built a white-label enablement library across seven digital products and ran end-to-end
+      Salesforce pipeline operations for 200+ reps across ~90 accounts. Supported ~100 live client
+      pitches and launched Device ID across a new sales cohort, with over 50% of teams closing
+      clients in 60 days.
+  6D:
+    order: 6
+    version: D
+    roleKey: coordinator
+    company: V Digital Services / Voice Media Group
+    title: Partner Channel Coordinator
+    text: Supported 200+ reseller reps across ~90 accounts and 30-35 partner sales teams; managed daily
+      Salesforce pipeline intake, white-label sales enablement materials, and live product-expert
+      pitch support.
+    notes: Role-scope recap alternate for Coordinator.
+  6E:
+    order: 6
+    version: E
+    roleKey: coordinator
+    company: V Digital Services / Voice Media Group
+    title: Partner Channel Coordinator
+    text: Built a white-label enablement library across seven digital products, supported ~100 live client
+      pitches, and launched Device ID where over 50% of cohort teams closed clients in 60 days;
+      earned promotion to Partner Channel Manager in seven months.
+    notes: Compact impact + promotion alternate for Coordinator.
+  7A:
+    order: 7
+    version: A
+    roleKey: channel
+    company: V Digital Services / Voice Media Group
+    title: Partner Channel Manager
+    text: Scaled a white-label SEO reseller channel 2.5x to a $4.6M annual run rate (~35% CAGR over 36
+      months) across 80 partner markets, with no direct reports.
+    notes: Use 'no direct reports' phrasing at most once per resume; use 7D otherwise.
+  7B:
+    order: 7
+    version: B
+    roleKey: channel
+    company: V Digital Services / Voice Media Group
+    title: Partner Channel Manager
+    text: Expanded a white-label SEO reseller channel from 125 to 333 concurrent monthly campaigns
+      across 80 partner markets over 36 months, with no direct reports.
+    notes: Use 'no direct reports' phrasing at most once per resume; use 7E otherwise.
+  7C:
+    order: 7
+    version: C
+    roleKey: channel
+    company: V Digital Services / Voice Media Group
+    title: Partner Channel Manager
+    text: Scaled a white-label SEO reseller channel 2.5x to a $4.6M annual run rate and grew active
+      volume from 125 to 333 monthly campaigns, with no direct reports.
+    notes: Use 'no direct reports' phrasing at most once per resume; use 7F otherwise.
+  7D:
+    order: 7
+    version: D
+    roleKey: channel
+    company: V Digital Services / Voice Media Group
+    title: Partner Channel Manager
+    text: Scaled a white-label SEO reseller channel 2.5x to a $4.6M annual run rate (~35% CAGR over 36
+      months) across 80 partner markets.
+    notes: Alternate to 7A without 'no direct reports' clause.
+  7E:
+    order: 7
+    version: E
+    roleKey: channel
+    company: V Digital Services / Voice Media Group
+    title: Partner Channel Manager
+    text: Expanded a white-label SEO reseller channel from 125 to 333 concurrent monthly campaigns
+      across 80 partner markets over 36 months.
+    notes: Alternate to 7B without 'no direct reports' clause.
+  7F:
+    order: 7
+    version: F
+    roleKey: channel
+    company: V Digital Services / Voice Media Group
+    title: Partner Channel Manager
+    text: Scaled a white-label SEO reseller channel 2.5x to a $4.6M annual run rate and grew active
+      volume from 125 to 333 monthly campaigns.
+    notes: Alternate to 7C without 'no direct reports' clause.
+  8A:
+    order: 8
+    version: A
+    roleKey: channel
+    company: V Digital Services / Voice Media Group
+    title: Partner Channel Manager
+    text: Diagnosed a 10% monthly churn spike by cross-checking account-manager feedback against CRM
+      activity and cancellation data. Built a proactive renewal dashboard and custom client decks to
+      fix communication gaps across partner teams.
+  8B:
+    order: 8
+    version: B
+    roleKey: channel
+    company: V Digital Services / Voice Media Group
+    title: Partner Channel Manager
+    text: Brought monthly churn down to 4% or below while the client book more than doubled. Built a
+      120-to-60-day renewal tracker, custom renewal decks, and redesigned client reporting to catch
+      at-risk accounts early.
+  8C:
+    order: 8
+    version: C
+    roleKey: channel
+    company: V Digital Services / Voice Media Group
+    title: Partner Channel Manager
+    text: Cut monthly churn from a 10% spike to 4% or below while the client book more than doubled.
+      Cross-checked account-manager reports against CRM activity and cancellation data to build a
+      proactive renewal program.
+  9A:
+    order: 9
+    version: A
+    roleKey: channel
+    company: V Digital Services / Voice Media Group
+    title: Partner Channel Manager
+    text: Built and delivered six semiannual business reviews to a partner company's C-suite on a
+      six-year channel data model I built from scratch. Aligned both executive teams on performance
+      targets, retention priorities, and multi-year growth plans.
+  9B:
+    order: 9
+    version: B
+    roleKey: channel
+    company: V Digital Services / Voice Media Group
+    title: Partner Channel Manager
+    text: Won a major reseller partner's UK and Canada expansion against competing SEO vendors by
+      pitching workflow optimizations that resolved their biggest operational bottlenecks.
+  10A:
+    order: 10
+    version: A
+    roleKey: channel
+    company: V Digital Services / Voice Media Group
+    title: Partner Channel Manager
+    text: Built a live Looker Studio executive dashboard that gave both internal leadership and a
+      partner company's C-suite centralized visibility into pre-sales pipeline conversion, active
+      campaign revenue, and account escalations.
+  11A:
+    order: 11
+    version: A
+    roleKey: channel
+    company: V Digital Services / Voice Media Group
+    title: Partner Channel Manager
+    text: Built a company-wide Client Services Health Check dashboard in Looker Studio to track account
+      health, renewal risk, and escalation trends; leadership used it to guide account-manager
+      compensation, raises, and escalation processes.
+  12A:
+    order: 12
+    version: A
+    roleKey: channel
+    company: V Digital Services / Voice Media Group
+    title: Partner Channel Manager
+    text: Streamlined a pre-sales audit engine handling 1,500+ requests a year by cutting two redundant
+      software tools into SEMrush and syncing partner templates to project management software.
+      Trained reps on audit-request triggers and launched self-serve tools to improve opportunity
+      quality and protect team bandwidth.
+  13A:
+    order: 13
+    version: A
+    roleKey: channel
+    company: V Digital Services / Voice Media Group
+    title: Partner Channel Manager
+    text: Held client escalations under 3% of accounts by auditing recurring service complaints and
+      translating them into fulfillment QA checklists, clearer delivery documentation, and a
+      lower-cost retention tier for budget-constrained renewals.
+  14A:
+    order: 14
+    version: A
+    roleKey: channel
+    company: V Digital Services / Voice Media Group
+    title: Partner Channel Manager
+    text: Guided a matrixed account-management team from 4 shared reps to 9 dedicated reps through daily
+      scrums, coaching, and process standards; supported channel growth to a $4.6M annual run rate
+      with no direct reports.
+    notes: Use 'no direct reports' phrasing at most once per resume; use 14C otherwise. Avoid pairing
+      with 7A/7C on $4.6M unless needed.
+  14B:
+    order: 14
+    version: B
+    roleKey: channel
+    company: V Digital Services / Voice Media Group
+    title: Partner Channel Manager
+    text: Guided a matrixed team of up to 9 account managers through daily scrums, renewal coaching, and
+      escalation reviews to keep monthly churn at 4% or below, with no direct reports.
+    notes: Use 'no direct reports' phrasing at most once per resume; use 14D otherwise. Avoid pairing
+      with 8B/8C on 4% churn unless needed.
+  14C:
+    order: 14
+    version: C
+    roleKey: channel
+    company: V Digital Services / Voice Media Group
+    title: Partner Channel Manager
+    text: Guided a matrixed account-management team from 4 shared reps to 9 dedicated reps through daily
+      scrums, coaching, and process standards; supported channel growth to a $4.6M annual run rate.
+    notes: Alternate to 14A without 'no direct reports' clause.
+  14D:
+    order: 14
+    version: D
+    roleKey: channel
+    company: V Digital Services / Voice Media Group
+    title: Partner Channel Manager
+    text: Guided a matrixed team of up to 9 account managers through daily scrums, renewal coaching, and
+      escalation reviews to keep monthly churn at 4% or below.
+    notes: Alternate to 14B without 'no direct reports' clause.
+  15A:
+    order: 15
+    version: A
+    roleKey: channel
+    company: V Digital Services / Voice Media Group
+    title: Partner Channel Manager
+    text: Operated as the white-labeled product expert across dozens of regional markets. Prepared pitch
+      decks, briefed partner sellers, delivered 80%+ of live client calls, and owned follow-up
+      through onboarding handoff.
+  16A:
+    order: 16
+    version: A
+    roleKey: channel
+    company: V Digital Services / Voice Media Group
+    title: Partner Channel Manager
+    text: Developed updated sales talk tracks and trained partner reps through rapid shifts in AI and
+      SEO. Maintained partner confidence and sustained channel growth as buyer expectations changed.
+    notes: Overlaps with 28A (same 2023-2026 AI positioning arc); use only one per resume unless both
+      are specifically relevant.
+  17A:
+    order: 17
+    version: A
+    roleKey: director
+    company: V Digital Services / Voice Media Group
+    title: Revenue Growth & Sales Development Director
+    text: Directed sales strategy, analytics, and enablement across a $40M, 200-person digital media
+      organization (5 divisions, 12+ teams, ~65 sellers) alongside two VPs of Sales, with C-suite
+      reporting and zero direct reports.
+    notes: Use 'zero direct reports' phrasing at most once per resume; use 17B otherwise.
+  17B:
+    order: 17
+    version: B
+    roleKey: director
+    company: V Digital Services / Voice Media Group
+    title: Revenue Growth & Sales Development Director
+    text: Directed sales strategy, analytics, and enablement across a $40M, 200-person digital media
+      organization (5 divisions, 12+ teams, ~65 sellers) alongside two VPs of Sales, with direct
+      C-suite reporting.
+    notes: Alternate to 17A without 'zero direct reports' clause.
+  18A:
+    order: 18
+    version: A
+    roleKey: director
+    company: V Digital Services / Voice Media Group
+    title: Revenue Growth & Sales Development Director
+    text: Organized and led a 3+ hour live annual conference session for 200+ employees; directed 12+
+      contributors across Sales, AI, Enablement, and Marketing into one unified full-funnel revenue
+      presentation.
+  19A:
+    order: 19
+    version: A
+    roleKey: director
+    company: V Digital Services / Voice Media Group
+    title: Revenue Growth & Sales Development Director
+    text: "Coordinated weekly C-suite sales reviews across five divisions: consolidated manager agendas,
+      active initiatives, and live financial and pipeline metrics into executive briefings."
+  20A:
+    order: 20
+    version: A
+    roleKey: director
+    company: V Digital Services / Voice Media Group
+    title: Revenue Growth & Sales Development Director
+    text: Bridged the AI strategy team and senior sales leadership in weekly alignment sessions to
+      translate emerging AI capabilities into field workflows and executive priorities.
+  21A:
+    order: 21
+    version: A
+    roleKey: director
+    company: V Digital Services / Voice Media Group
+    title: Revenue Growth & Sales Development Director
+    text: Unified six years of disconnected Salesforce, billing, and HR records (~145,000 sales
+      activities across 193 sellers) via a custom surrogate key and entity-resolution layer; the
+      architecture laid the foundation for 2027 revenue-infrastructure upgrades.
+    notes: Same underlying Seller Revenue system as 22A; pair both only when data architecture and BI
+      are both core to the JD.
+  22A:
+    order: 22
+    version: A
+    roleKey: director
+    company: V Digital Services / Voice Media Group
+    title: Revenue Growth & Sales Development Director
+    text: "Built an executive Looker Studio sales-performance dashboard joining Salesforce activity with
+      the company's billing system: placed calls, meetings, and opportunities beside revenue for the
+      first time and cut 2-3 hours of manual weekly executive reporting."
+    notes: Same underlying Seller Revenue system as 21A; pair both only when data architecture and BI
+      are both core to the JD.
+  23A:
+    order: 23
+    version: A
+    roleKey: director
+    company: V Digital Services / Voice Media Group
+    title: Revenue Growth & Sales Development Director
+    text: Designed an 11-metric seller performance framework and 5-tier cohort taxonomy to isolate
+      blended-role managers and elite outliers for clean analysis of core rep productivity.
+    notes: "Targeted use only: BI, Analytics, or Sales Strategy postings requesting metric frameworks or
+      cohort modeling."
+  24A:
+    order: 24
+    version: A
+    roleKey: director
+    company: V Digital Services / Voice Media Group
+    title: Revenue Growth & Sales Development Director
+    text: Benchmarked new-hire ramp across six years of hiring data (scoped to verified post-2020 hires
+      after excluding incomplete HR records) to establish the company's first reliable
+      time-to-revenue and profitability medians.
+  25A:
+    order: 25
+    version: A
+    roleKey: director
+    company: V Digital Services / Voice Media Group
+    title: Revenue Growth & Sales Development Director
+    text: Engineered a four-agent training-production system with source-provenance gating, a
+      conflict-halt protocol, and mandatory human verification; cut weekly prep from 6-10 hours to
+      under 4 hours and laid the foundation for the company's current Google Workspace agent.
+    notes: Overlaps with 26A (same Training Agent system); pair both only on Applied AI postings.
+  26A:
+    order: 26
+    version: A
+    roleKey: director
+    company: V Digital Services / Voice Media Group
+    title: Revenue Growth & Sales Development Director
+    text: Hardened an internal multi-agent workflow across ~20 structured evaluation cycles to
+      empirically identify and design around undocumented platform limits, including a 20-slide
+      generation ceiling and unscoped workspace scanning.
+    notes: Overlaps with 25A (same Training Agent system); pair both only on Applied AI postings.
+  27A:
+    order: 27
+    version: A
+    roleKey: director
+    company: V Digital Services / Voice Media Group
+    title: Revenue Growth & Sales Development Director
+    text: Built and rolled out the company's first tested library of sales AI prompts and chained
+      workflows for ~65 reps to surface stale 30+ day CRM opportunities and automate pre-meeting
+      marketing research.
+  28A:
+    order: 28
+    version: A
+    roleKey: director
+    company: V Digital Services / Voice Media Group
+    title: Revenue Growth & Sales Development Director
+    text: Rewrote a commercial service line's AI positioning three times over two years as buyer
+      sentiment inverted from anti-AI to AI-first; preserved client and partner trust through the
+      transition.
+    notes: Overlaps with 16A (same 2023-2026 AI positioning arc); use only one per resume unless both
+      are specifically relevant.
+  29A:
+    order: 29
+    version: A
+    roleKey: director
+    company: V Digital Services / Voice Media Group
+    title: Revenue Growth & Sales Development Director
+    text: Planned, produced, and delivered weekly sales enablement across five divisions (45+ hour-long
+      sessions, 30+ small-group workshops, and four 6-8 hour in-market events) and tracked
+      post-session opportunity lift.
+  30A:
+    order: 30
+    version: A
+    roleKey: director
+    company: V Digital Services / Voice Media Group
+    title: Revenue Growth & Sales Development Director
+    text: Authored a formal visual design specification governing layout, typography, color, and slide
+      architecture to standardize both human-authored and AI-generated training materials
+      company-wide.
+  31A:
+    order: 31
+    version: A
+    roleKey: director
+    company: V Digital Services / Voice Media Group
+    title: Revenue Growth & Sales Development Director
+    text: Found across six years of sales hiring data (~15-20 hires/year) that prior sales experience
+      did not accelerate ramp on leading or lagging indicators; partnered with two VPs within 60
+      days to shift regional hiring criteria toward digital marketing experience.
+  32A:
+    order: 32
+    version: A
+    roleKey: director
+    company: V Digital Services / Voice Media Group
+    title: Revenue Growth & Sales Development Director
+    text: Audited a flawed onboarding rollout through multi-stakeholder post-mortems, then rebuilt a
+      day-by-day 90-day onboarding roadmap around manager visibility and split corporate/local
+      delivery that launched cleanly across markets.
+  33A:
+    order: 33
+    version: A
+    roleKey: director
+    company: V Digital Services / Voice Media Group
+    title: Revenue Growth & Sales Development Director
+    text: Coached a 25-year traditional linear-TV seller through a structured pivot to digital channels
+      (YouTube, connected TV, programmatic); expanded his pipeline and helped him close major
+      accounts to become a top biller within months.
+    notes: "Targeted use only: change management or coaching-heavy roles."
+  34A:
+    order: 34
+    version: A
+    roleKey: director
+    company: V Digital Services / Voice Media Group
+    title: Revenue Growth & Sales Development Director
+    text: Audited an expiring Absorb LMS contract, defined minimum viable requirements, ran vendor
+      evaluations, and led the full migration to TalentLMS; cut annual LMS software spend by ~35%
+      with minimal disruption.
+  35A:
+    order: 35
+    version: A
+    roleKey: director
+    company: V Digital Services / Voice Media Group
+    title: Revenue Growth & Sales Development Director
+    text: Built and deployed cross-divisional marketing automation campaigns across all five business
+      units using Salesforce and Pardot.
+    notes: "Targeted use only: MarOps or tooling breadth postings (no attribution metrics)."
+  36A:
+    order: 36
+    version: A
+    roleKey: channel
+    company: V Digital Services / Voice Media Group
+    title: Partner Channel Manager
+    text: Owned daily operations, client retention, and partner executive relationships for a white-label
+      SEO reseller channel across 80 markets and 300+ active accounts. Guided a matrixed team of 4 to
+      9 account managers through pre-sales support, renewal defense, and service escalations.
+    notes: Role-scope recap for PCM; overlaps with 7A-7F (80 markets) and 14A-14D (matrixed 4-9 account
+      managers).

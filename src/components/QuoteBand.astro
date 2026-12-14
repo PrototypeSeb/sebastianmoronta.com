@@ -1,0 +1,308 @@
+---
+interface Testimonial {
+  quote: string;
+  author: string;
+  role?: string;
+  org: string;
+}
+
+interface Props {
+  testimonials?: Testimonial[];
+  lines?: string[];
+  attribution?: string;
+}
+
+const { testimonials = [], lines = [], attribution = '' } = Astro.props;
+
+const slides: Testimonial[] =
+  testimonials.length > 0
+    ? testimonials
+    : lines.length > 0
+      ? [{ quote: lines.join(' '), author: attribution, org: '' }]
+      : [];
+---
+
+{slides.length > 0 && (
+  <section
+    class="page-section quote-section"
+    data-reveal
+    role="region"
+    aria-roledescription="carousel"
+    aria-label="Recommendations"
+  >
+    <div class="section-divider" aria-hidden="true"></div>
+
+    <div class="carousel-shell" data-carousel>
+      <div class="carousel-viewport">
+        <div class="carousel-track" data-track>
+          {slides.map((t, idx) => (
+            <figure
+              class="quote-slide"
+              data-slide
+              aria-hidden={idx === 0 ? 'false' : 'true'}
+            >
+              <blockquote class="quote-text">&#8220;{t.quote}&#8221;</blockquote>
+              <figcaption class="quote-meta">
+                <span class="quote-author">{t.author}</span>
+                {(t.role || t.org) && (
+                  <span class="quote-info">
+                    {t.role && <span class="quote-role">{t.role}</span>}
+                    {t.role && t.org && <span class="quote-at"> at </span>}
+                    {t.org && <span class="quote-org">{t.org}</span>}
+                  </span>
+                )}
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+
+      {slides.length > 1 && (
+        <div class="carousel-controls">
+          <button
+            type="button"
+            class="arrow-btn"
+            data-prev
+            aria-label="Previous recommendation"
+          >
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m15 18-6-6 6-6" />
+            </svg>
+          </button>
+
+          <div class="dots" role="group" aria-label="Choose a recommendation">
+            {slides.map((t, idx) => (
+              <button
+                type="button"
+                class={`dot-btn ${idx === 0 ? 'is-active' : ''}`}
+                data-dot={idx}
+                aria-label={`Recommendation ${idx + 1} of ${slides.length}: ${t.author}`}
+                aria-pressed={idx === 0 ? 'true' : 'false'}
+              >
+                <span class="dot-ring" aria-hidden="true"></span>
+              </button>
+            ))}
+          </div>
+
+          <button
+            type="button"
+            class="arrow-btn"
+            data-next
+            aria-label="Next recommendation"
+          >
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m9 18 6-6-6-6" />
+            </svg>
+          </button>
+        </div>
+      )}
+    </div>
+  </section>
+)}
+
+<script is:inline>
+  (() => {
+    document.querySelectorAll('[data-carousel]').forEach((root) => {
+      const track = root.querySelector('[data-track]');
+      const slides = [...root.querySelectorAll('[data-slide]')];
+      const dots = [...root.querySelectorAll('[data-dot]')];
+      const prevBtn = root.querySelector('[data-prev]');
+      const nextBtn = root.querySelector('[data-next]');
+      if (!track || slides.length <= 1) return;
+
+      let index = 0;
+      let startX = 0;
+      let dragging = false;
+
+      const goTo = (next) => {
+        index = ((next % slides.length) + slides.length) % slides.length;
+        track.style.transform = `translate3d(-${index * 100}%, 0, 0)`;
+        slides.forEach((s, i) => s.setAttribute('aria-hidden', i === index ? 'false' : 'true'));
+        dots.forEach((d, i) => {
+          const active = i === index;
+          d.classList.toggle('is-active', active);
+          d.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+      };
+
+      prevBtn?.addEventListener('click', () => goTo(index - 1));
+      nextBtn?.addEventListener('click', () => goTo(index + 1));
+      dots.forEach((d, i) => d.addEventListener('click', () => goTo(i)));
+
+      root.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowLeft') goTo(index - 1);
+        if (e.key === 'ArrowRight') goTo(index + 1);
+      });
+
+      const viewport = root.querySelector('.carousel-viewport');
+      viewport?.addEventListener('touchstart', (e) => {
+        startX = e.touches[0].clientX;
+        dragging = true;
+      }, { passive: true });
+      viewport?.addEventListener('touchend', (e) => {
+        if (!dragging) return;
+        dragging = false;
+        const dx = e.changedTouches[0].clientX - startX;
+        if (Math.abs(dx) > 40) goTo(dx < 0 ? index + 1 : index - 1);
+      }, { passive: true });
+    });
+  })();
+</script>
+
+<style>
+  .carousel-shell {
+    max-width: 71rem;
+    margin: 0 auto;
+    padding: 0 clamp(0px, 5vw, 5rem);
+    text-align: center;
+  }
+
+  .carousel-viewport {
+    overflow: hidden;
+  }
+
+  .carousel-track {
+    display: flex;
+    transition: transform var(--dur-slow) var(--ease);
+  }
+
+  .quote-slide {
+    flex: 0 0 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0 0.25rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity var(--dur) var(--ease-ui);
+  }
+
+  .quote-slide[aria-hidden='false'] {
+    opacity: 1;
+  }
+
+  .quote-text {
+    margin: 0;
+    font-family: var(--font-text);
+    font-weight: 400;
+    font-size: clamp(1.45rem, 2.7vw, 2.65rem);
+    line-height: 1.4;
+    letter-spacing: -0.015em;
+    color: var(--ink);
+    text-wrap: balance;
+  }
+
+  .quote-meta {
+    margin-top: clamp(2rem, 4vw, 3.25rem);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.35rem;
+  }
+
+  .quote-author {
+    font-family: var(--font-sans);
+    font-size: 1.375rem;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--ink);
+  }
+
+  .quote-info {
+    font-family: var(--font-sans);
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+
+  .quote-org {
+    color: var(--forest);
+    font-weight: 600;
+  }
+
+  .carousel-controls {
+    margin-top: 2.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+  }
+
+  .arrow-btn {
+    width: var(--tap-min);
+    height: var(--tap-min);
+    border: 1px solid var(--rule-strong);
+    border-radius: 0;
+    background: transparent;
+    color: var(--ink);
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    transition:
+      border-color var(--dur-ui) var(--ease-ui),
+      color var(--dur-ui) var(--ease-ui),
+      background-color var(--dur-ui) var(--ease-ui);
+  }
+
+  .arrow-btn:hover {
+    border-color: var(--forest);
+    color: var(--forest);
+    background: var(--forest-tint);
+  }
+
+  .dots {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+  }
+
+  .dot-btn {
+    width: var(--tap-min);
+    height: var(--tap-min);
+    padding: 0;
+    border: none;
+    background: transparent;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+  }
+
+  .dot-ring {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 1.5px solid var(--forest);
+    position: relative;
+    transition: transform var(--dur-ui) var(--ease);
+  }
+
+  .dot-ring::after {
+    content: '';
+    position: absolute;
+    inset: 3px;
+    border-radius: 50%;
+    background: var(--forest);
+    transform: scale(0);
+    transition: transform var(--dur-ui) var(--ease);
+  }
+
+  .dot-btn.is-active .dot-ring::after {
+    transform: scale(1);
+  }
+
+  .dot-btn:hover .dot-ring {
+    transform: scale(1.12);
+  }
+
+  @media (max-width: 767px) {
+    .carousel-shell {
+      padding: 0;
+    }
+
+    .carousel-controls {
+      gap: 0.75rem;
+    }
+  }
+</style>

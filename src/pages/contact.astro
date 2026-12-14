@@ -1,0 +1,99 @@
+---
+// Email, LinkedIn, résumé download. No form (PRD §3 route table).
+import { getEntry } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const site = await getEntry('site', 'site');
+const data = site!.data;
+const linkedInDisplay = data.linkedInUrl.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
+---
+
+<BaseLayout title="Contact — Sebastian Moronta" description="Email, LinkedIn, and a résumé download. No form.">
+  <section class="contact">
+    <h1 class="page-title">Contact</h1>
+    <div class="links">
+      <a class="link-row" href={`mailto:${data.contactEmail}`}>
+        <span class="label">Email</span>
+        <span class="value">{data.contactEmail}</span>
+      </a>
+      <a class="link-row" href={data.linkedInUrl} target="_blank" rel="noopener noreferrer">
+        <span class="label">LinkedIn</span>
+        <span class="value">{linkedInDisplay}</span>
+      </a>
+      {data.resumeFile && (
+        <a class="link-row" href={data.resumeFile} download>
+          {/* "Resume", not "Résumé" (B4/D6). Not an encoding bug — the source
+              is correct UTF-8 and charset is declared. The problem is that
+              .label below applies text-transform: uppercase, so it rendered
+              RÉSUMÉ: two accented capitals at 13px under 0.12em tracking,
+              where the accents read as specks. "Resume" is also the standard
+              form in US job-search contexts, so this removes the problem
+              rather than working around it. */}
+          <span class="label">Resume</span>
+          <span class="value">Download PDF</span>
+        </a>
+      )}
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .contact {
+    max-width: var(--container);
+    margin: 0 auto;
+    padding: var(--s-8) var(--gutter);
+  }
+
+  .page-title {
+    margin: 0 0 var(--s-7);
+    font-family: var(--font-display);
+    font-size: var(--d-title);
+    line-height: var(--lh-display);
+    letter-spacing: var(--ls-display);
+    color: var(--ink);
+  }
+
+  .links {
+    max-width: var(--measure);
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Rule 3: the first rule is structural, the separators between rows are
+     not. Every row carried --bd-structural until 2026-08-31 (C5), which put
+     three 2px forest lines on a three-row list and made none of them mean
+     anything. The top rule and the closing rule stay green; the separators
+     drop to --bd-incidental. */
+  .link-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: var(--s-5) 0;
+    border-top: var(--bd-incidental);
+    text-decoration: none;
+    color: var(--ink);
+  }
+
+  .links .link-row:first-child {
+    border-top: var(--bd-structural);
+  }
+
+  .links .link-row:last-child {
+    border-bottom: var(--bd-structural);
+  }
+
+  .label {
+    font-size: var(--t-xs);
+    text-transform: uppercase;
+    letter-spacing: var(--ls-label);
+    color: var(--muted);
+  }
+
+  .value {
+    font-size: var(--t-lg);
+  }
+
+  .link-row:hover .value {
+    color: var(--forest-deep);
+  }
+</style>
