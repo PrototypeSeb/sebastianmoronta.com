@@ -5,8 +5,9 @@
 //    one collection schema without hardcoding section counts.
 // 2. Non-rendering provenance fields (`ledgerRow`, `ledgerRows`, `ledgerNote`)
 //    travel alongside metrics for review traceability without entering HTML.
-import { defineCollection, z } from 'astro:content';
+import { defineCollection } from 'astro:content';
 import { glob, file } from 'astro/loaders';
+import { z } from 'astro/zod';
 import { parse as parseYaml } from 'yaml';
 
 // Astro's file() loader expects an array or id-keyed map. Wrapping flat
@@ -127,8 +128,8 @@ const siteSettings = defineCollection({
   schema: z.object({
     nav: z.array(z.object({ label: z.string(), href: z.string() })),
     footerNote: z.string(),
-    contactEmail: z.string().email(),
-    linkedInUrl: z.string().url(),
+    contactEmail: z.email(),
+    linkedInUrl: z.url(),
     resumeFile: z.string().optional(),
     metaDescriptionDefault: z.string().max(160),
   }),

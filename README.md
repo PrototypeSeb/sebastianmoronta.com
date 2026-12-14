@@ -56,7 +56,7 @@ Runs over every built HTML page in `dist/`, every tracked source file in Git, an
 
 ## Local Development
 
-**Requirements:** Node.js `>= 22.12.0`
+**Requirements:** Node.js `>= 22.23.4`
 
 ```bash
 npm install
@@ -68,7 +68,7 @@ npm run dev              # Start local Astro dev server
 | Command | Purpose |
 | --- | --- |
 | `npm run verify` | Run full verification suite (`typecheck` → `build` → `gate`) |
-| `npm run typecheck` | Run strict TypeScript checking (`tsc --noEmit`) |
+| `npm run typecheck` | Sync Astro types and run strict TypeScript/template checks (`astro check`) |
 | `npm run build` | Build static production output + sitemap to `dist/` |
 | `npm run preview` | Preview built `dist/` locally |
 | `npm run gate` | Run automated confidentiality & PDF integrity checks (requires `dist/`) |

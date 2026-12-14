@@ -50,9 +50,6 @@ function randInt(min, max) {
 function randFloat(min, max) {
   return min + rng() * (max - min);
 }
-function pick(arr) {
-  return arr[Math.floor(rng() * arr.length)];
-}
 function shuffle(arr) {
   // Fisher-Yates, using the seeded rng — deterministic given rng call order.
   const a = arr.slice();
@@ -325,8 +322,7 @@ assertClassCells();
 const N_SELLERS = 193;
 const N_COHORT = 73; // hired 2020-01 or later — the valid cohort, §3a
 const N_PREWINDOW = N_SELLERS - N_COHORT; // 120 — hired before 2020-01
-const N_CENSORED = 38; // of the 120, carry a censored benchmark value
-const N_PREWINDOW_NO_VALUE = N_PREWINDOW - N_CENSORED; // 82 — no value at all
+const N_CENSORED = 38; // of the 120, carry a censored benchmark value (remaining 82 carry no benchmark value)
 
 if (N_COHORT + N_PREWINDOW !== N_SELLERS) {
   throw new Error(
